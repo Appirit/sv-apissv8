@@ -1,0 +1,6 @@
+github.com/miekg/pkcs11 v1.1.1 h1:Ugu9pdy6vAYku5DEpVWVFPYnzV+bxB+iRdbuFSu7TvU=
+github.com/miekg/pkcs11 v1.1.1/go.mod h1:XsNlhZGX73bx86s2hdc/FuaLm2CPZJemRLMA+WTFxgs=
+gitlab.pyxdev.fr/noyau/go-libs/cryptolibcps.git v0.0.2 h1:szvgpmi1Xk16iDAIOBVdXfblKNBVulv6zS/3au3/Oa0=
+gitlab.pyxdev.fr/noyau/go-libs/cryptolibcps.git v0.0.2/go.mod h1:WTMx0ZRtkNF/6N8ULRtT2rvnv7xnm7FUHx1Jm5O5m2w=
+gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git v0.0.3 h1:RDhBEI54fRbH8C6eQvNYv63a6Chl42M4uRrT3TfrT0I=
+gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git v0.0.3/go.mod h1:wPWX/on89RCugXmaNFWvc/wJAKO0iheCMbPzVdjFQeA=
