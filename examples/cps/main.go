@@ -18,9 +18,6 @@ func main() {
 
 	os.Chdir(must(filepath.Abs(`../../../testdata`))) // tous les outils nécessaires sont dans ce dossier
 
-	// activation des traces
-	ssvutils.DicoSetGlobalFilepath(`tables\dicoFact4.json`)
-
 	// var data *ssvutils.SvGroupsList
 	// data = must(UnmarshalFromBinaryFile(`C:\Pyxistem\Atelier\Pyxvital-C\before.in`))
 	// data.PrintDebug()
