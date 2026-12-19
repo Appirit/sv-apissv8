@@ -36,12 +36,8 @@ import (
 func SRT_TermLIB() apicr.SsvCR {
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_TermLIB", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_TermLIB", "", nil, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_TermLIB", "", nil)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_TermLIB") {
 		cr = apissv8.Call0()
 		return cr
@@ -55,12 +51,8 @@ func SRT_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 	var bufferContent *byte
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SRT_AllouerZoneMem", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SRT_AllouerZoneMem", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SRT_AllouerZoneMem", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SRT_AllouerZoneMem") {
 		cr = apissv8.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -94,12 +86,8 @@ func SRT_LireVersion() ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_LireVersion", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_LireVersion", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_LireVersion", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_LireVersion") {
 		cr = apissv8.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -123,12 +111,8 @@ func SRT_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_InitTrace", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_InitTrace", "", nil, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_InitTrace", "", nil)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_InitTrace") {
 		cr = apissv8.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
@@ -150,12 +134,8 @@ func SRT_SauvegarderReferentiel(Commentaire string) apicr.SsvCR {
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_SauvegarderReferentiel", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_SauvegarderReferentiel", "", nil, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_SauvegarderReferentiel", "", nil)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_SauvegarderReferentiel") {
 		cr = apissv8.Call1(uintptr(unsafe.Pointer(c_Commentaire)))
 		return cr
@@ -176,12 +156,8 @@ func SRT_RechercherParMotCle(MotCle string, CadreRecherche uint32) ([]byte, apic
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_RechercherParMotCle", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_RechercherParMotCle", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_RechercherParMotCle", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_RechercherParMotCle") {
 		cr = apissv8.Call4(
 			uintptr(unsafe.Pointer(c_MotCle)),
@@ -209,12 +185,8 @@ func SRT_RechercherParFiltre(Filtre string) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_RechercherParFiltre", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_RechercherParFiltre", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_RechercherParFiltre", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_RechercherParFiltre") {
 		cr = apissv8.Call3(
 			uintptr(unsafe.Pointer(c_Filtre)),
@@ -244,12 +216,8 @@ func SRT_ConsulterDonnee(Identifiant string, DateReference string, ZDonneesEntre
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_ConsulterDonnee", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_ConsulterDonnee", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_ConsulterDonnee", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_ConsulterDonnee") {
 		cr = apissv8.Call6(
 			uintptr(unsafe.Pointer(c_Identifiant)),
@@ -277,12 +245,8 @@ func SRT_ModifierDonnee(Identifiant string, DateEffet string, ZDonneesEntree []b
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_ModifierDonnee", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_ModifierDonnee", "", ZDonneesEntree, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_ModifierDonnee", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_ModifierDonnee") {
 		cr = apissv8.Call4(
 			uintptr(unsafe.Pointer(c_Identifiant)),
@@ -304,12 +268,8 @@ func SRT_AnnulerModification(Identifiant string, ZDonneesEntree []byte) apicr.Ss
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_AnnulerModification", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_AnnulerModification", "", ZDonneesEntree, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_AnnulerModification", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_AnnulerModification") {
 		cr = apissv8.Call3(
 			uintptr(unsafe.Pointer(c_Identifiant)),
@@ -332,12 +292,8 @@ func SRT_ControlerDonnees(Identifiant string, DateReference string, ZDonneesEntr
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_ControlerDonnees", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_ControlerDonnees", "", ZDonneesEntree, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_ControlerDonnees", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_ControlerDonnees") {
 		resultat := byte(0)
 		cr = apissv8.Call5(
@@ -365,12 +321,8 @@ func SRT_AppliquerRegle(Identifiant string, ZDonneesEntree []byte) ([]byte, apic
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_AppliquerRegle", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_AppliquerRegle", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_AppliquerRegle", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_AppliquerRegle") {
 		cr = apissv8.Call5(
 			uintptr(unsafe.Pointer(c_Identifiant)),
@@ -396,12 +348,8 @@ func SRT_ControleComplet(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Srt", "SRT_ControleComplet", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Srt", "SRT_ControleComplet", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Srt", "SRT_ControleComplet", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_ControleComplet") {
 		cr = apissv8.Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),

@@ -35,12 +35,18 @@ type SsvOptions struct {
 	NoLazyInit       bool   // initialisation l'instanciation (si err lors chargement, apparait desuite)
 }
 
-// interface de définition des méthodes de débugage nécessaires
+// Logger trace les appels d'API : Trace est appelée en début d'API,
+// la fonction retournée en fin d'API (code retour et données en sortie).
 type Logger interface {
-	Debug(params ...any)
-	Info(params ...any)
-	// méthode appelée en début d'API
-	TraceStart(api string, methodName string, params string, in []byte)
-	// méthode appelée en fin d'API
-	TraceEnd(api string, methodName string, params string, in []byte, crText string, out []byte)
+	Trace(api, method, params string, in []byte) (end func(cr string, out []byte))
+}
+
+func noTrace(string, []byte) {}
+
+// Trace démarre une trace si un Logger est fourni ; la fonction retournée la termine.
+func (c *Context) Trace(api, method, params string, in []byte) func(cr string, out []byte) {
+	if c == nil || c.Logger == nil {
+		return noTrace
+	}
+	return c.Logger.Trace(api, method, params, in)
 }

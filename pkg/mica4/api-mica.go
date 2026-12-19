@@ -86,12 +86,8 @@ func MICA_LireVersion() (string, apicr.SsvCR) {
 	pcVersionMICA := make([]byte, 9) // Version du MICA au format XX.YY.ZZ
 
 	var cr apicr.SsvCR
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Mica", "MICA_LireVersion", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Mica", "MICA_LireVersion", "", nil, crText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Mica", "MICA_LireVersion", "", nil)
+	defer func() { traceEnd(crText(apicr.SsvCR(cr)), nil) }()
 
 	if ctx.GetProc("MICA_LireVersion") {
 		cr = apissv8.Call1(
@@ -110,12 +106,8 @@ func MICA_LireVersion() (string, apicr.SsvCR) {
 // La fonction permet de quitter correctement le module MICA en mettant les cartes hors tension et en effaçant les données mémorisées.
 func MICA_Terminer() apicr.SsvCR {
 	var cr apicr.SsvCR
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Mica", "MICA_Terminer", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Mica", "MICA_Terminer", "", nil, crText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Mica", "MICA_Terminer", "", nil)
+	defer func() { traceEnd(crText(apicr.SsvCR(cr)), nil) }()
 
 	if ctx.GetProc("MICA_Terminer") {
 		cr = apissv8.Call0()
@@ -144,11 +136,9 @@ func MICA_ControlePresenceCarteVitaleGet(NomRessourceVitale string) (string, int
 	pucEtatCarte := byte(0xfe)
 
 	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		params := fmt.Sprintf("%s,", NomRessourceVitale)
-		ctx.Logger.TraceStart("Mica", "MICA_ControlePresenceCarteVitale", params, nil)
+		traceEnd := ctx.Logger.Trace("Mica", "MICA_ControlePresenceCarteVitale", NomRessourceVitale+",", nil)
 		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			result := []byte(fmt.Sprintf("%d-%s N/S=%s", pucEtatCarte, EtatCarteText[VitaleEtatCarte(pucEtatCarte)], string(pucNumSerie)))
-			ctx.Logger.TraceEnd("Mica", "MICA_ControlePresenceCarteVitale", fmt.Sprintf("%s,", NomRessourceVitale), nil, crText(apicr.SsvCR(cr)), result)
+			traceEnd(crText(apicr.SsvCR(cr)), fmt.Appendf(nil, "%d-%s N/S=%s", pucEtatCarte, EtatCarteText[VitaleEtatCarte(pucEtatCarte)], pucNumSerie))
 		}()
 	}
 
@@ -180,10 +170,9 @@ func MICA_ControlePresenceCarteVitaleTest(NomRessourceVitale string, numSerieACo
 	defer C.free(unsafe.Pointer(c_numSerieAControler))
 
 	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Mica", "MICA_ControlePresenceCarteVitale", fmt.Sprintf("%s,%s", NomRessourceVitale, numSerieAControler), nil)
+		traceEnd := ctx.Logger.Trace("Mica", "MICA_ControlePresenceCarteVitale", NomRessourceVitale+","+numSerieAControler, nil)
 		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			result := []byte(fmt.Sprintf("%d-%s", pucEtatCarte, EtatCarteText[VitaleEtatCarte(pucEtatCarte)]))
-			ctx.Logger.TraceEnd("Mica", "MICA_ControlePresenceCarteVitale", fmt.Sprintf("%s,%s", NomRessourceVitale, numSerieAControler), nil, crText(apicr.SsvCR(cr)), result)
+			traceEnd(crText(apicr.SsvCR(cr)), fmt.Appendf(nil, "%d-%s", pucEtatCarte, EtatCarteText[VitaleEtatCarte(pucEtatCarte)]))
 		}()
 	}
 

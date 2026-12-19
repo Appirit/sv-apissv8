@@ -21,12 +21,8 @@ func SSV_AjouterSignatureAssureFacture(ZDonneesEntree []byte) ([]byte, apicr.Ssv
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_AjouterSignatureAssureFacture", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_AjouterSignatureAssureFacture", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_AjouterSignatureAssureFacture", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_AjouterSignatureAssureFacture") {
 
 		cr = Call4(
@@ -47,12 +43,8 @@ func SSV_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 	var bufferContent *byte
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_AllouerZoneMem", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_AllouerZoneMem", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_AllouerZoneMem", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_AllouerZoneMem") {
 		cr = Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -81,12 +73,8 @@ func SSV_CalculerHashFactureAssure(NumSerie string, ZDonneesEntree []byte) ([]by
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_CalculerHashFactureAssure", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_CalculerHashFactureAssure", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_CalculerHashFactureAssure", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_CalculerHashFactureAssure") {
 
 		cr = Call5(
@@ -107,12 +95,8 @@ func SSV_CalculerHashFactureAssure(NumSerie string, ZDonneesEntree []byte) ([]by
 func SSV_ChargerAppli(lecteur *LecteurCartes, ZDonneesEntree []byte) apicr.SsvCR {
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_ChargerAppli", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_ChargerAppli", "", ZDonneesEntree, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_ChargerAppli", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_ChargerAppli") {
 
 		cr = Call4(
@@ -132,12 +116,8 @@ func SSV_ChargerAppli(lecteur *LecteurCartes, ZDonneesEntree []byte) apicr.SsvCR
 func SSV_ChargerDonneesTLA(lecteur *LecteurCartes, ZDonneesEntree []byte) apicr.SsvCR {
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_ChargerDonneesTLA", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_ChargerDonneesTLA", "", ZDonneesEntree, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_ChargerDonneesTLA", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_ChargerDonneesTLA") {
 
 		cr = Call4(
@@ -166,12 +146,8 @@ func SSV_ChargerFacturesPdT(lecteur *LecteurCartes, NumFact string, ZDonneesEntr
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_ChargerFacturesPdT", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_ChargerFacturesPdT", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_ChargerFacturesPdT", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_ChargerFacturesPdT") {
 
 		cr = Call8(
@@ -200,12 +176,8 @@ func SSV_ChiffrerFacture(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_ChiffrerFacture", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_ChiffrerFacture", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_ChiffrerFacture", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_ChiffrerFacture") {
 
 		cr = Call4(
@@ -240,12 +212,8 @@ func SSV_DechargerBeneficiaires(lecteur *LecteurCartes, CodePorteurPS string, Nu
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_DechargerBeneficiaires", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_DechargerBeneficiaires", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_DechargerBeneficiaires", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_DechargerBeneficiaires") {
 
 		cr = Call7(
@@ -284,12 +252,8 @@ func SSV_DechargerFSETLANC(lecteur *LecteurCartes, CodePorteurPS string, NumFact
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_DechargerFSETLANC", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_DechargerFSETLANC", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_DechargerFSETLANC", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_DechargerFSETLANC") {
 
 		cr = Call7(
@@ -327,12 +291,8 @@ func SSV_DechargerFacturesPdT(lecteur *LecteurCartes, CodePorteurPS string, NumF
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_DechargerFacturesPdT", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_DechargerFacturesPdT", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_DechargerFacturesPdT", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_DechargerFacturesPdT") {
 
 		cr = Call10(
@@ -370,12 +330,8 @@ func SSV_EffacerTLA(lecteur *LecteurCartes, CodePorteurPS string, NumFact string
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_EffacerTLA", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_EffacerTLA", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_EffacerTLA", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_EffacerTLA") {
 
 		cr = Call5(
@@ -401,12 +357,8 @@ func SSV_FormaterFactures(FactureACreer byte, ModeSecur byte, TypeFlux byte, ZDo
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_FormaterFactures", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_FormaterFactures", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_FormaterFactures", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_FormaterFactures") {
 
 		cr = Call7(
@@ -434,12 +386,8 @@ func SSV_FormaterFichier(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_FormaterFichier", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_FormaterFichier", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_FormaterFichier", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_FormaterFichier") {
 
 		cr = Call4(
@@ -470,12 +418,8 @@ func SSV_FormaterLot(content []byte) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_FormaterLot", "", content)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_FormaterLot", "", content, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_FormaterLot", "", content)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_FormaterLot") {
 
 		cr = Call6(
@@ -505,12 +449,8 @@ func SSV_IdentifierTLA(lecteur *LecteurCartes, NumVersionCDC string) ([]byte, ap
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_IdentifierTLA", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_IdentifierTLA", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_IdentifierTLA", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_IdentifierTLA") {
 
 		cr = Call4(
@@ -533,12 +473,8 @@ func SSV_InitLIB2(pcRepSesamIni string) apicr.SsvCR {
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_InitLIB2", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_InitLIB2", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_InitLIB2", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_InitLIB2") {
 
 		cr = Call1(uintptr(unsafe.Pointer(c_pcRepSesamIni)))
@@ -559,12 +495,8 @@ func SSV_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_InitTrace", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_InitTrace", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_InitTrace", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_InitTrace") {
 
 		cr = Call4(
@@ -598,12 +530,8 @@ func SSV_LireCartePS(lecteur *LecteurCartes, CodePorteurPS string) ([]byte, apic
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_LireCartePS", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_LireCartePS", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_LireCartePS", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_LireCartePS") {
 
 		cr = Call5(
@@ -629,12 +557,8 @@ func SSV_LireConfig() ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_LireConfig", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_LireConfig", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_LireConfig", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_LireConfig") {
 
 		cr = Call2(
@@ -659,12 +583,8 @@ func SSV_LireDateLecteur(lecteur *LecteurCartes, DateHeure string) apicr.SsvCR {
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_LireDateLecteur", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_LireDateLecteur", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_LireDateLecteur", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_LireDateLecteur") {
 
 		cr = Call2(
@@ -701,12 +621,8 @@ func SSV_LireDroitsVitale(lecteur *LecteurCartes, CodePorteurPS string, DateCons
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_LireDroitsVitale", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_LireDroitsVitale", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_LireDroitsVitale", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_LireDroitsVitale") {
 
 		cr = Call6(
@@ -731,12 +647,8 @@ func SSV_MajDateLecteur(lecteur *LecteurCartes, DateHeure string) apicr.SsvCR {
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_MajDateLecteur", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_MajDateLecteur", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_MajDateLecteur", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_MajDateLecteur") {
 
 		cr = Call2(
@@ -771,12 +683,8 @@ func SSV_SecuriserFacture(lecteur *LecteurCartes, CodePorteurPS string, NologSit
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_SecuriserFacture", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_SecuriserFacture", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_SecuriserFacture", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_SecuriserFacture") {
 
 		cr = Call9(
@@ -815,12 +723,8 @@ func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSit
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_SignerFactureCPS", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_SignerFactureCPS", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_SignerFactureCPS", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_SignerFactureCPS") {
 
 		cr = Call8(
@@ -855,12 +759,8 @@ func SSV_SignerFactureVitale(lecteur *LecteurCartes, ZDonneesEntree []byte) ([]b
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_SignerFactureVitale", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_SignerFactureVitale", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_SignerFactureVitale", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_SignerFactureVitale") {
 
 		cr = Call5(
@@ -896,12 +796,8 @@ func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSituati
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_SignerLotCPS", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_SignerLotCPS", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_SignerLotCPS", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_SignerLotCPS") {
 
 		cr = Call10(
@@ -927,12 +823,8 @@ func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSituati
 func SSV_TermLIB() apicr.SsvCR {
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_TermLIB", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_TermLIB", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_TermLIB", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SSV_TermLIB") {
 
 		cr = Call0()
@@ -952,12 +844,8 @@ func SSV_TraduireARL(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_TraduireARL", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_TraduireARL", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_TraduireARL", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_TraduireARL") {
 		cr = Call5(
 			uintptr(1),
@@ -982,12 +870,8 @@ func SSV_TraduireFSE(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "SSV_TraduireFSE", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "SSV_TraduireFSE", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "SSV_TraduireFSE", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SSV_TraduireFSE") {
 		cr = Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),

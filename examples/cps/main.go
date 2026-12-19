@@ -29,11 +29,11 @@ func main() {
 	// debuger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
 
-	loggerAgent.TraceStart("example", "main", "Début", nil)
+	traceEnd := loggerAgent.Trace("example", "main", "Début", nil)
 	// chargement des API SSV V8
 	must1(apissv8.NewSsv(nil, &loggerAgent))
 	defer apissv8.Finalize()
-	loggerAgent.TraceEnd("example", "main", "instancié", nil, "", nil)
+	traceEnd("instancié", nil)
 
 	// lire config
 	ver := MustCr(apissv8.SSV_LireConfig())
@@ -51,7 +51,7 @@ func main() {
 	vitale := MustCr(apissv8.SSV_LireDroitsVitale(nil, "1234", "20120601"))
 	groupsVitale, _ := ssvutils.Unmarshal(vitale)
 	groupsVitale.PrintDebug()
-	loggerAgent.TraceEnd("example", "main", "final", nil, "", nil)
+	traceEnd("final", nil)
 }
 
 // must retourne la première valeur si l'erreur est nil, sinon elle termine le programme.

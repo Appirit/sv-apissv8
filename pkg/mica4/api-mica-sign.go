@@ -34,12 +34,9 @@ func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned
 	c_NomRessourceVitale := C.CString(resourceName)
 	defer C.free(unsafe.Pointer(c_NomRessourceVitale))
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Mica", "MICA_SignatureVitale", fmt.Sprintf("%s, IdSig=%d", resourceName, ucIdSig), nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Mica", "MICA_SignatureVitale", "", nil, crText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Mica", "MICA_SignatureVitale", fmt.Sprintf("%s, IdSig=%d", resourceName, ucIdSig), nil)
+	var traceOut []byte
+	defer func() { traceEnd(crText(apicr.SsvCR(cr)), traceOut) }()
 
 	var infoCarteC C.struct_T_InfosCarte
 	pusTailleSignature := 0
@@ -61,9 +58,6 @@ func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned
 	)
 
 	if cr != 0 {
-		if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-			ctx.Logger.TraceEnd("Mica", "MICA_SignatureVitale", "phase#1", nil, crText(apicr.SsvCR(cr)), nil)
-		}
 		return nil, nil, apicr.SsvCR(cr)
 	}
 
@@ -98,15 +92,11 @@ func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned
 	)
 
 	if cr != 0 {
-		if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-			ctx.Logger.TraceEnd("Mica", "MICA_SignatureVitale", "phase#2", nil, crText(apicr.SsvCR(cr)), src[:infoCarte.LongueurAtr])
-		}
+		traceOut = src[:infoCarte.LongueurAtr]
 		return nil, nil, apicr.SsvCR(cr)
 	}
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceEnd("Mica", "MICA_SignatureVitale", "", nil, crText(apicr.SsvCR(cr)), signature)
-	}
+	traceOut = signature
 
 	return signature, &infoCarte, 0
 }

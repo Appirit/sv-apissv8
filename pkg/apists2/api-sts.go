@@ -36,12 +36,8 @@ import (
 func STS_TermLIB() apicr.SsvCR {
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Sts", "STS_TermLIB", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Sts", "STS_TermLIB", "", nil, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Sts", "STS_TermLIB", "", nil)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SSV_TermLIB") {
 		cr = apissv8.Call0()
 		return cr
@@ -55,12 +51,8 @@ func STS_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 	var bufferContent *byte
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Ssv", "STS_AllouerZoneMem", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Ssv", "STS_AllouerZoneMem", "", nil, apicr.CrText(cr), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Ssv", "STS_AllouerZoneMem", "", nil)
+	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("STS_AllouerZoneMem") {
 
 		cr = apissv8.Call2(
@@ -96,12 +88,8 @@ func STS_LireVersion() ([]byte, apicr.SsvCR) {
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Sts", "STS_LireVersion", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Sts", "STS_LireVersion", "", nil, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Sts", "STS_LireVersion", "", nil)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("STS_LireVersion") {
 		cr = apissv8.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -124,12 +112,8 @@ func STS_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 	var cr apicr.SsvCR
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Sts", "STS_InitTrace", "", nil)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Sts", "STS_InitTrace", "", nil, apicr.CrText(apicr.SsvCR(cr)), nil)
-		}()
-	}
+	traceEnd := ctx.Trace("Sts", "STS_InitTrace", "", nil)
+	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("STS_InitTrace") {
 		cr = apissv8.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
@@ -153,12 +137,8 @@ func STS_Assistance(MotifAppel byte, PorteeAppel uint16, ZDonneesEntree []byte) 
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Sts", "STS_Assistance", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Sts", "STS_Assistance", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Sts", "STS_Assistance", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("STS_Assistance") {
 		cr = apissv8.Call6(
 			uintptr(MotifAppel),
@@ -185,12 +165,8 @@ func STS_Tarification(MotifAppel byte, ZDonneesEntree []byte) ([]byte, apicr.Ssv
 	var crOut apicr.SsvCR
 	var binaireOut []byte
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		ctx.Logger.TraceStart("Sts", "STS_Tarification", "", ZDonneesEntree)
-		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
-			ctx.Logger.TraceEnd("Sts", "STS_Tarification", "", ZDonneesEntree, apicr.CrText(crOut), binaireOut)
-		}()
-	}
+	traceEnd := ctx.Trace("Sts", "STS_Tarification", "", ZDonneesEntree)
+	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("STS_Tarification") {
 		cr = apissv8.Call5(
 			uintptr(MotifAppel),
