@@ -1,7 +1,7 @@
 package mica4
 
 import (
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 )
 
 var ctx *apissv8.Context

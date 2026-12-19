@@ -8,7 +8,7 @@ import "C"
 import (
 	"unsafe"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
 )
 
 // SSV_AjouterSignatureAssureFacture - La fonction Ajouter Signature Assure Facture permet d’ajouter dans une FSE (et/ou une DRE) la signature du hash de la FSE (et/ou la signature du hash de la DRE) calculée(s) en dehors des SSV.

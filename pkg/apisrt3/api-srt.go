@@ -7,8 +7,8 @@ import "C"
 import (
 	"unsafe"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 )
 
 // // SRT_InitLIB2 - La fonction STS_InitLIB2 a pour objet d’initialiser en mémoire toutes les données utiles au fonctionnement des STS, en particulier de charger le contenu des fichiers de tables externes.

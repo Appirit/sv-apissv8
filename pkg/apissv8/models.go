@@ -3,7 +3,7 @@ package apissv8
 import (
 	"sync"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
 )
 
 // définition des ressources lecteurs nécessaires aux API SV

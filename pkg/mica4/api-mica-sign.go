@@ -22,8 +22,8 @@ import (
 	"fmt"
 	"unsafe"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 )
 
 // *** MICA_SignatureVitale ***

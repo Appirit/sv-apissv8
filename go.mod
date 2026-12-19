@@ -1,4 +1,4 @@
-module gitlab.pyxdev.fr/noyau/go-libs/apissv8.git
+module github.com/Appirit/sv-apissv8.git
 
 go 1.27.5
 
@@ -12,7 +12,7 @@ require github.com/miekg/pkcs11 v1.1.1 // indirect
 
 // Ressources gitlab.pyxdev.fr/noyau/go-libs résolues localement
 replace (
-	gitlab.pyxdev.fr/noyau/go-libs/annexe2.git => ../annexe2
+	github.com/Appirit/sv-annexe2.git => ../annexe2
 	gitlab.pyxdev.fr/noyau/go-libs/cerfa.git => ../cerfa
 	gitlab.pyxdev.fr/noyau/go-libs/crypto11.git => ../crypto11
 	gitlab.pyxdev.fr/noyau/go-libs/cryptolibcps.git => ../cryptolibcps

@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"unsafe"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
 )
 
 var ctx *Context

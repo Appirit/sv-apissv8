@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
 	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
 )
@@ -26,8 +26,6 @@ func main() {
 	// data = must(UnmarshalFromBinaryFile(`C:\Pyxistem\Atelier\Pyxvital-C\afterIdb.in`))
 	// data.PrintDebug()
 	// return
-	// activation des traces
-	ssvutils.DicoSetGlobalFilepath(`tables\dicoFact4.json`)
 	// debuger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
 

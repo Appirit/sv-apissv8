@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
 )
 

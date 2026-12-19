@@ -5,9 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
 )
 
@@ -18,8 +17,6 @@ func main() {
 
 	os.Chdir(must(filepath.Abs(`../../../testdata`))) // tous les outils nécessaires sont dans ce dossier
 
-	// activation des traces
-	ssvutils.DicoSetGlobalFilepath(`tables\dicoFact4.json`)
 
 	// logger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}

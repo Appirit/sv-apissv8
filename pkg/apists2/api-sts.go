@@ -7,8 +7,8 @@ import "C"
 import (
 	"unsafe"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apicr"
-	"gitlab.pyxdev.fr/noyau/go-libs/apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
 )
 
 // // STS_InitLIB2 - Initialiser en mémoire toutes les données utiles au fonctionnement des STS
