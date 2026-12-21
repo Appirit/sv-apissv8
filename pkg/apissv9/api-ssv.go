@@ -1,4 +1,4 @@
-package apissv8
+package apissv9
 
 /*
 #include <stdlib.h>
@@ -8,7 +8,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
 )
 
 // SSV_AjouterSignatureAssureFacture - La fonction Ajouter Signature Assure Facture permet d’ajouter dans une FSE (et/ou une DRE) la signature du hash de la FSE (et/ou la signature du hash de la DRE) calculée(s) en dehors des SSV.
@@ -194,12 +194,12 @@ func SSV_ChiffrerFacture(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 
 // SSV_DechargerBeneficiaires - Les données bénéficiaires sont mémorisées automatiquement par le TLA lors d’une création d’une Feuille de Soins Electronique (FSE).
 // unsigned short SSV_DechargerBeneficiaires(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_DechargerBeneficiaires(lecteur *LecteurCartes, CodePorteurPS string, NumFact string) ([]byte, apicr.SsvCR) {
+func SSV_DechargerBeneficiaires(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string) ([]byte, apicr.SsvCR) {
 	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
 	defer C.free(unsafe.Pointer(c_NomRessourcePS))
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	c_NumFact := C.CString(NumFact)
 	defer C.free(unsafe.Pointer(c_NumFact))
@@ -219,7 +219,7 @@ func SSV_DechargerBeneficiaires(lecteur *LecteurCartes, CodePorteurPS string, Nu
 		cr = Call7(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(unsafe.Pointer(c_NumFact)),
 			uintptr(unsafe.Pointer(&bufferCount)),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -234,12 +234,12 @@ func SSV_DechargerBeneficiaires(lecteur *LecteurCartes, CodePorteurPS string, Nu
 
 // SSV_DechargerFSETLANC - La fonction Décharger FSE TLANC permet, lorsque le TLA est connecté au poste de travail, de récupérer une « image » non chiffrée (B2 non chiffrée) des FSE créées directement sur le TLA lors de visite et sécurisées.
 // unsigned short SSV_DechargerFSETLANC(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_DechargerFSETLANC(lecteur *LecteurCartes, CodePorteurPS string, NumFact string) ([]byte, apicr.SsvCR) {
+func SSV_DechargerFSETLANC(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string) ([]byte, apicr.SsvCR) {
 	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
 	defer C.free(unsafe.Pointer(c_NomRessourcePS))
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	c_NumFact := C.CString(NumFact)
 	defer C.free(unsafe.Pointer(c_NumFact))
@@ -259,7 +259,7 @@ func SSV_DechargerFSETLANC(lecteur *LecteurCartes, CodePorteurPS string, NumFact
 		cr = Call7(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(unsafe.Pointer(c_NumFact)),
 			uintptr(unsafe.Pointer(&bufferCount)),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -273,12 +273,12 @@ func SSV_DechargerFSETLANC(lecteur *LecteurCartes, CodePorteurPS string, NumFact
 
 // SSV_DechargerFacturesPdT - Une FSE ou une DRE créée sur le Poste de Travail (PdT) et chargée dans le TLA, doit être sécurisée au domicile de l’assuré. La sécurisation se fait en présence de la CPS et de la carte Vitale du bénéficiaire
 // unsigned short SSV_DechargerFacturesPdT(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,short NbZDonneesEntree,void** TZDonneesEntree,size_t* TTailleDonneesEntree,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_DechargerFacturesPdT(lecteur *LecteurCartes, CodePorteurPS string, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
+func SSV_DechargerFacturesPdT(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
 	defer C.free(unsafe.Pointer(c_NomRessourcePS))
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	c_NumFact := C.CString(NumFact)
 	defer C.free(unsafe.Pointer(c_NumFact))
@@ -298,7 +298,7 @@ func SSV_DechargerFacturesPdT(lecteur *LecteurCartes, CodePorteurPS string, NumF
 		cr = Call10(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(unsafe.Pointer(c_NumFact)),
 			uintptr(1),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -315,12 +315,12 @@ func SSV_DechargerFacturesPdT(lecteur *LecteurCartes, CodePorteurPS string, NumF
 
 // SSV_EffacerTLA - Le progiciel du poste de travail est le seul outil qui gère le chargement et le déchargement de la mémoire du TLA. C’est à lui que revient la gestion de la suppression des données mémorisées dans le TLA.
 // unsigned short SSV_EffacerTLA(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,const char* TypeDonnee)
-func SSV_EffacerTLA(lecteur *LecteurCartes, CodePorteurPS string, NumFact string, TypeDonnee string) apicr.SsvCR {
+func SSV_EffacerTLA(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string, TypeDonnee string) apicr.SsvCR {
 	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
 	defer C.free(unsafe.Pointer(c_NomRessourcePS))
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	c_NumFact := C.CString(NumFact)
 	defer C.free(unsafe.Pointer(c_NumFact))
@@ -337,7 +337,7 @@ func SSV_EffacerTLA(lecteur *LecteurCartes, CodePorteurPS string, NumFact string
 		cr = Call5(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(unsafe.Pointer(c_NumFact)),
 			uintptr(unsafe.Pointer(c_TypeDonnee)),
 		)
@@ -513,15 +513,15 @@ func SSV_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 // SSV_LireCartePS - La fonction Lire Carte PS a pour objet de restituer au progiciel de santé l’ensemble des informations situées sur la Carte du Professionnel de Santé (CPS) et nécessaires à l’élaboration d’une Feuille de Soins Electronique (FSE).
 // unsigned short SSV_LireCartePS(const char* NomRessourcePS, const char* NomRessourceLecteur, const char* CodePorteurPS, void** ZDonneesSortie, size_t* TTailleDonneesSortie)
-func SSV_LireCartePS(lecteur *LecteurCartes, CodePorteurPS string) ([]byte, apicr.SsvCR) {
+func SSV_LireCartePS(lecteur *LecteurCartes, CodePorteurPS []byte) ([]byte, apicr.SsvCR) {
 	var c_NomRessourcePS *C.char
 	if lecteur != nil {
-		c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
+		c_NomRessourcePS = C.CString(lecteur.NomRessourcePS)
 		defer C.free(unsafe.Pointer(c_NomRessourcePS))
 	}
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	// binaire en sortie
 	var bufferContent *byte
@@ -537,7 +537,7 @@ func SSV_LireCartePS(lecteur *LecteurCartes, CodePorteurPS string) ([]byte, apic
 		cr = Call5(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
@@ -599,17 +599,17 @@ func SSV_LireDateLecteur(lecteur *LecteurCartes, DateHeure string) apicr.SsvCR {
 
 // SSV_LireDroitsVitale - La fonction Lire Droits Vitale restitue au progiciel de santé l’ensemble des informations inscrites dans une carte Vitale et nécessaires à l’élaboration d’une Facture (FSE ou/et DRE), ainsi que les périodes de droits à l’assurance maladie. Cette fonction restitue également le N° de série de la carte Vitale.
 // unsigned short SSV_LireDroitsVitale(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* DateConsultation,void** ZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_LireDroitsVitale(lecteur *LecteurCartes, CodePorteurPS string, DateConsultation string) ([]byte, apicr.SsvCR) {
+func SSV_LireDroitsVitale(lecteur *LecteurCartes, CodePorteurPS []byte, DateConsultation string) ([]byte, apicr.SsvCR) {
 	var c_NomRessourcePS, c_NomRessourceVitale *C.char
 	if lecteur != nil {
-		c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
+		c_NomRessourcePS = C.CString(lecteur.NomRessourcePS)
 		defer C.free(unsafe.Pointer(c_NomRessourcePS))
-		c_NomRessourceVitale := C.CString(lecteur.NomRessourceVitale)
+		c_NomRessourceVitale = C.CString(lecteur.NomRessourceVitale)
 		defer C.free(unsafe.Pointer(c_NomRessourceVitale))
 	}
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	c_DateConsultation := C.CString(DateConsultation)
 	defer C.free(unsafe.Pointer(c_DateConsultation))
@@ -628,7 +628,7 @@ func SSV_LireDroitsVitale(lecteur *LecteurCartes, CodePorteurPS string, DateCons
 		cr = Call6(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			uintptr(unsafe.Pointer(c_NomRessourceVitale)),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(unsafe.Pointer(c_DateConsultation)),
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
@@ -663,15 +663,15 @@ func SSV_MajDateLecteur(lecteur *LecteurCartes, DateHeure string) apicr.SsvCR {
 
 // SSV_SecuriserFacture - La fonction Sécuriser Facture permet de sécuriser par une carte CPS une Feuille de Soins Electronique (FSE) ou une Demande de Remboursement Electronique (DRE) préalablement et partiellement sécurisée dans un TLA en visite, en présence d’une carte Vitale.
 // unsigned short SSV_SecuriserFacture(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,char NologSituation,const char* NumFact,void* ZDonneesEntree,size_t TailleDonneesEntree,void** ZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_SecuriserFacture(lecteur *LecteurCartes, CodePorteurPS string, NologSituation byte, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
+func SSV_SecuriserFacture(lecteur *LecteurCartes, CodePorteurPS []byte, NologSituation byte, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var c_NomRessourcePS *C.char
 	if lecteur != nil {
-		c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
+		c_NomRessourcePS = C.CString(lecteur.NomRessourcePS)
 		defer C.free(unsafe.Pointer(c_NomRessourcePS))
 	}
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	c_NumFact := C.CString(NumFact)
 	defer C.free(unsafe.Pointer(c_NumFact))
@@ -690,7 +690,7 @@ func SSV_SecuriserFacture(lecteur *LecteurCartes, CodePorteurPS string, NologSit
 		cr = Call9(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(NologSituation),
 			uintptr(unsafe.Pointer(c_NumFact)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -706,15 +706,15 @@ func SSV_SecuriserFacture(lecteur *LecteurCartes, CodePorteurPS string, NologSit
 
 // SSV_SignerFactureCPS - Une fois chiffrée, la Facture doit être signée via la carte CPS : la signature d’une Facture sollicite alors la fonction Signer Facture CPS des Services SESAMVitale décrite ci-dessous.
 // unsigned short SSV_SignerFactureCPS(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NologSituation,(void* ZDonneesEntree,size_t TailleDonneesEntree,void** ZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSituation byte, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
+func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS []byte, NologSituation byte, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var c_NomRessourcePS *C.char
 	if lecteur != nil {
-		c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
+		c_NomRessourcePS = C.CString(lecteur.NomRessourcePS)
 		defer C.free(unsafe.Pointer(c_NomRessourcePS))
 	}
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	// binaire en sortie
 	var bufferContent *byte
@@ -730,7 +730,7 @@ func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSit
 		cr = Call8(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(NologSituation),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -748,7 +748,7 @@ func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSit
 func SSV_SignerFactureVitale(lecteur *LecteurCartes, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var c_NomRessourceVitale *C.char
 	if lecteur != nil {
-		c_NomRessourceVitale := C.CString(lecteur.NomRessourceVitale)
+		c_NomRessourceVitale = C.CString(lecteur.NomRessourceVitale)
 		defer C.free(unsafe.Pointer(c_NomRessourceVitale))
 	}
 
@@ -778,15 +778,15 @@ func SSV_SignerFactureVitale(lecteur *LecteurCartes, ZDonneesEntree []byte) ([]b
 
 // SSV_SignerLotCPS - Une fois formaté, le lot de Factures doit être signé via la carte CPS : la signature d’un lot de Factures sollicite alors la fonction Signer Lot CPS des Services SESAM-Vitale décrite ci-dessous.
 // unsigned short SSV_SignerLotCPS(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,char NologSituation,(short NbZDonneesEntree,void* TZDonneesEntree,size_t TTailleDonneesEntree,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSituation byte, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
+func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS []byte, NologSituation byte, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	var c_NomRessourcePS *C.char
 	if lecteur != nil {
-		c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
+		c_NomRessourcePS = C.CString(lecteur.NomRessourcePS)
 		defer C.free(unsafe.Pointer(c_NomRessourcePS))
 	}
 
-	c_CodePorteurPS := C.CString(CodePorteurPS)
-	defer C.free(unsafe.Pointer(c_CodePorteurPS))
+	c_CodePorteurPS := newCPin(CodePorteurPS)
+	defer c_CodePorteurPS.free()
 
 	// binaire en sortie
 	var bufferContent *byte
@@ -803,7 +803,7 @@ func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS string, NologSituati
 		cr = Call10(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_CodePorteurPS)),
+			c_CodePorteurPS.ptr(),
 			uintptr(NologSituation),
 			uintptr(1),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),

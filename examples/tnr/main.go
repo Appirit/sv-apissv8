@@ -5,9 +5,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -15,26 +15,26 @@ func main() {
 	println("*** TNR des méthodes ***")
 	println("************************")
 
-	os.Chdir(must(filepath.Abs(`../../../testdata`))) // tous les outils nécessaires sont dans ce dossier
-
-
-	// logger : vidage et log
-	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
-
-	// chargement des API SSV V8 : pas de DLL
-	err := apissv8.NewSsv(&apissv8.SsvOptions{NoLazyInit: true, LibPathname: "toto"}, &loggerAgent)
+	// chargement des API SSV V8 : pas de DLL (dossier courant sans "lib")
+	err := apissv9.NewSsv(&apissv9.SsvOptions{NoLazyInit: true})
 	if err != nil {
 		log.Println("***********************************************************")
 		log.Println(err)
 	}
 
-	// chargement des API SSV V8
-	must1(apissv8.NewSsv(nil, &loggerAgent))
-	defer apissv8.Finalize()
+	os.Chdir(must(filepath.Abs(`../../../testdata`))) // tous les outils nécessaires sont dans ce dossier
 
-	bin := MustCr(apissv8.SSV_AllouerZoneMem(1024))
+	// logger : vidage et log
+	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
+
+	// chargement des API SSV V8
+	must1(apissv9.NewSsv(nil))
+	defer apissv9.Finalize()
+
+	bin := MustCr(apissv9.SSV_AllouerZoneMem(1024))
 	copy(bin, []byte{1, 2, 3, 4})
-	apissv8.SSV_LibererZoneMem(&bin[0])
+	apissv9.SSV_LibererZoneMem(&bin[0])
 	// version := must(ssvutils.Unmarshal(versionBin))
 	// version.PrintDebug()
 	log.Println("---fin---")

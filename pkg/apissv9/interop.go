@@ -1,12 +1,9 @@
-package apissv8
+package apissv9
 
 /*
 #include <stdlib.h>
 #include <stdio.h>
 #include "interop.h"
-
-LIB_HANDLE hwnd;
-
 
 #ifdef _WIN32
 DWORD errorCode;
@@ -61,19 +58,19 @@ void getLastError(const char *prefix, void* errorBuffer, size_t soerrorBuffer)
 }
 #endif
 
-int load_library(const char *path)
+void* load_library(const char *path)
 {
-    hwnd = LOAD_LIB(path);
+	LIB_HANDLE handle = LOAD_LIB(path);
 	lastError();
-	return hwnd ? 1:0;
+	return (void*)handle;
 }
 
 void *fn;
 
-void* get_symbol(const char *name)
+void* get_symbol(void *handle, const char *name)
 {
-	if (hwnd) {
-		fn = GET_SYM(hwnd, name);
+	if (handle) {
+		fn = GET_SYM((LIB_HANDLE)handle, name);
 		lastError();
 	} else
 		fn = 0;
@@ -141,7 +138,7 @@ import (
 	"errors"
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
 )
 
 func (ctx *Context) openLibrary() bool {
@@ -149,7 +146,8 @@ func (ctx *Context) openLibrary() bool {
 
 		cpath := C.CString(ctx.LibFilename)
 		defer C.free(unsafe.Pointer(cpath))
-		if C.load_library(cpath) != 0 {
+		ctx.handle = C.load_library(cpath)
+		if ctx.handle != nil {
 			return true // OK
 		}
 
@@ -169,13 +167,14 @@ func LastError() string {
 	return ""
 }
 
-func getSymbol(name string) bool {
+// getSymbol sélectionne la fonction name dans la librairie de ce contexte (SSV, SRT, STS ou MICA)
+func (ctx *Context) getSymbol(name string) bool {
 	if name == SentinelNone {
 		return true // cas particuler pour lancer l'Initlib2()
 	}
 	cname := C.CString(name)
 	defer C.free(unsafe.Pointer(cname))
-	n := C.get_symbol(cname)
+	n := C.get_symbol(ctx.handle, cname)
 	if n == nil {
 
 		var errRes [1024]byte
@@ -193,7 +192,7 @@ func (ctx *Context) GetProc(procName string) bool {
 			return
 		}
 
-		if getSymbol(ctx.procnameInit) {
+		if ctx.getSymbol(ctx.procnameInit) {
 			var csesamIniFilename *C.char = nil
 			if ctx.sesamIniFilename != SentinelNone {
 				csesamIniFilename = C.CString(ctx.sesamIniFilename)
@@ -213,7 +212,7 @@ func (ctx *Context) GetProc(procName string) bool {
 		// }
 	})
 
-	return ctx.Err == nil && getSymbol(procName)
+	return ctx.Err == nil && ctx.getSymbol(procName)
 }
 
 func Call0() apicr.SsvCR {

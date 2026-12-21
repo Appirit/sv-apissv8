@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -21,30 +21,31 @@ func main() {
 
 	// debuger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
 
 	traceEnd := loggerAgent.Trace("example", "main", "Début", nil)
 
 	// chargement des API SSV V8
 	if runtime.GOOS == "windows" {
-		must1(apissv8.NewSsv(nil, &loggerAgent))
+		must1(apissv9.NewSsv(nil))
 	} else {
-		must1(apissv8.NewSsv(&apissv8.SsvOptions{SesamIniFilename: "./sesamx.ini", NoLazyInit: true}, &loggerAgent))
+		must1(apissv9.NewSsv(&apissv9.SsvOptions{SesamIniFilename: "./sesamx.ini", NoLazyInit: true}))
 	}
-	defer apissv8.Finalize()
+	defer apissv9.Finalize()
 	traceEnd("instancié", nil)
 
 	// lire config
-	ver := MustCr(apissv8.SSV_LireConfig())
+	ver := MustCr(apissv9.SSV_LireConfig())
 	groups := must(ssvutils.Unmarshal(ver))
 	groups.PrintDebug()
 
 	// CPS
-	cps := MustCr(apissv8.SSV_LireCartePS(nil /*lecteur auto*/, "1234"))
+	cps := MustCr(apissv9.SSV_LireCartePS(nil /*lecteur auto*/, []byte("1234")))
 	groupsCps := must(ssvutils.Unmarshal(cps))
 	groupsCps.PrintDebug()
 
 	// Vitale
-	vitale := MustCr(apissv8.SSV_LireDroitsVitale(nil, "1234", "20120601"))
+	vitale := MustCr(apissv9.SSV_LireDroitsVitale(nil, []byte("1234"), "20120601"))
 	groupsVitale := must(ssvutils.Unmarshal(vitale))
 	groupsVitale.PrintDebug()
 	traceEnd("final", nil)

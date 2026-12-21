@@ -6,14 +6,14 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apisrt3"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"github.com/Appirit/sv-apissv8.git/pkg/apists2"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apisrt3"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	"github.com/Appirit/sv-apissv9.git/pkg/apists2"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/cryptolibcps.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	cryptolibcps "github.com/Appirit/sv-cryptolibcps.git"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -25,6 +25,7 @@ func main() {
 
 	// debuger : vidage et log
 	debugDump := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&debugDump) // logger statique, indépendant de NewSsv
 
 	// chargement des crypto qui ont déjà été initialisées par les API SSV
 	options := cryptolibcps.CryptoOptions{}
@@ -32,20 +33,20 @@ func main() {
 	defer crypto.Finalize()
 
 	// chargement des API SSV V8
-	must1(apissv8.NewSsv(nil, &debugDump))
-	defer apissv8.Finalize()
+	must1(apissv9.NewSsv(nil))
+	defer apissv9.Finalize()
 
 	// chargement des API SSV V8
-	must1(apists2.NewSts(nil, &debugDump))
+	must1(apists2.NewSts(nil))
 	defer apists2.Finalize()
 
 	var group60 *ssvutils.SvGroup
-	ver := MustCr(apissv8.SSV_LireConfig())
+	ver := MustCr(apissv9.SSV_LireConfig())
 	groups, _ := ssvutils.Unmarshal(ver)
 	group60 = groups.GetGroup(60)
 
 	// chargement des API SRT
-	must1(apisrt3.NewSrt(nil, &debugDump))
+	must1(apisrt3.NewSrt(nil))
 	defer apisrt3.Finalize()
 
 	// code PIN de la CPS par crypto
@@ -54,12 +55,12 @@ func main() {
 	log.Printf("is pin=%t\n", slot.IsPinLogged())
 	slot.Login("1234")
 
-	cps := MustCr(apissv8.SSV_LireCartePS(nil, "1234"))
+	cps := MustCr(apissv9.SSV_LireCartePS(nil, []byte("1234")))
 	groupsCps, _ := ssvutils.Unmarshal(cps)
 	group1 := groupsCps.GetGroup(1)
 	groups2 := groupsCps.GetGroups(2)
-	group2 := groups2[len(groups2)-1]                                                                   // dernier
-	groupsVitale := must(ssvutils.Unmarshal(MustCr(apissv8.SSV_LireDroitsVitale(nil, "", "20120601")))) //	DateConsultation : Cette date est fixe et doit respecter le format suivant : 20120601
+	group2 := groups2[len(groups2)-1]                                                                    // dernier
+	groupsVitale := must(ssvutils.Unmarshal(MustCr(apissv9.SSV_LireDroitsVitale(nil, nil, "20120601")))) //	DateConsultation : Cette date est fixe et doit respecter le format suivant : 20120601
 	group101 := groupsVitale.GetGroup(101)
 	groupsBenefs := groupsVitale.GroupByDelimiter(104)
 	iBenef := len(groupsBenefs) - 1
@@ -177,13 +178,13 @@ func main() {
 	fseSrtBin := fseSrt.ToBinary()
 	MustCr(apisrt3.SRT_ControleComplet(fseSrtBin))
 
-	fseFrm := MustCr(apissv8.SSV_FormaterFactures('1', '3', 'T', fseBin))
+	fseFrm := MustCr(apissv9.SSV_FormaterFactures('1', '3', 'T', fseBin))
 	// os.WriteFile(`logs\SSV_FormaterFacturesOut.in`, bin, 0644)
-	fseChif := MustCr(apissv8.SSV_ChiffrerFacture(fseFrm))
-	fseVit := MustCr(apissv8.SSV_SignerFactureVitale(nil, fseChif))
+	fseChif := MustCr(apissv9.SSV_ChiffrerFacture(fseFrm))
+	fseVit := MustCr(apissv9.SSV_SignerFactureVitale(nil, fseChif))
 	NologSituation := group2.GetBytes(1)[0]
 
-	fseCpsBytes := MustCr(apissv8.SSV_SignerFactureCPS(nil, "", NologSituation, fseVit))
+	fseCpsBytes := MustCr(apissv9.SSV_SignerFactureCPS(nil, nil, NologSituation, fseVit))
 	fseCps := must(ssvutils.Unmarshal(fseCpsBytes))
 	fseCps.PrintDebug()
 	os.WriteFile("SSV_SignerFactureCPS.in", fseCpsBytes, 0644)

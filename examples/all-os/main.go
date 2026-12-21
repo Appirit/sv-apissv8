@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
 )
 
 func main() {
@@ -18,18 +18,18 @@ func main() {
 	os.Chdir(must(filepath.Abs(`../../../testdata`))) // tous les outils nécessaires sont dans ce dossier
 
 	if runtime.GOOS == "windows" {
-		must1(apissv8.NewSsv(nil, nil))
+		must1(apissv9.NewSsv(nil))
 	} else {
-		must1(apissv8.NewSsv(&apissv8.SsvOptions{SesamIniFilename: "./sesamx.ini", NoLazyInit: true}, nil))
+		must1(apissv9.NewSsv(&apissv9.SsvOptions{SesamIniFilename: "./sesamx.ini", NoLazyInit: true}))
 	}
 
-	defer apissv8.Finalize()
+	defer apissv9.Finalize()
 
 	// lire config
-	ver, cr := apissv8.SSV_LireConfig()
+	ver, cr := apissv9.SSV_LireConfig()
 	if cr != 0 {
 		log.Println("***********************************************************")
-		log.Println(apissv8.LastError())
+		log.Println(apissv9.LastError())
 		// log.Fatal()
 	}
 	groups, _ := ssvutils.Unmarshal(ver)

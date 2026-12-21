@@ -7,8 +7,8 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
 // // SRT_InitLIB2 - La fonction STS_InitLIB2 a pour objet d’initialiser en mémoire toutes les données utiles au fonctionnement des STS, en particulier de charger le contenu des fichiers de tables externes.
@@ -26,7 +26,7 @@ import (
 // 		}()
 // 	}
 // 	if ctx.GetProc("SRT_InitLIB2") {
-// 	cr = apissv8.Call(uintptr(unsafe.Pointer(c_pcRepSesamIni)))
+// 	cr = apissv9.Call(uintptr(unsafe.Pointer(c_pcRepSesamIni)))
 
 // 	return apicr.SsvCR(cr)
 // }
@@ -39,7 +39,7 @@ func SRT_TermLIB() apicr.SsvCR {
 	traceEnd := ctx.Trace("Srt", "SRT_TermLIB", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_TermLIB") {
-		cr = apissv8.Call0()
+		cr = apissv9.Call0()
 		return cr
 	}
 	return ctx.CrIni
@@ -54,7 +54,7 @@ func SRT_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 	traceEnd := ctx.Trace("Ssv", "SRT_AllouerZoneMem", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("SRT_AllouerZoneMem") {
-		cr = apissv8.Call2(
+		cr = apissv9.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(length),
 		)
@@ -72,7 +72,7 @@ func SRT_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 // void SRT_LibererZoneMem ( void * ZDonneesEntree );
 func SRT_LibererZoneMem(ptr *byte) {
 	if ctx.GetProc("SRT_LibererZoneMem") {
-		apissv8.Call1(uintptr(unsafe.Pointer(ptr)))
+		apissv9.Call1(uintptr(unsafe.Pointer(ptr)))
 	}
 }
 
@@ -89,7 +89,7 @@ func SRT_LireVersion() ([]byte, apicr.SsvCR) {
 	traceEnd := ctx.Trace("Srt", "SRT_LireVersion", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_LireVersion") {
-		cr = apissv8.Call2(
+		cr = apissv9.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
@@ -114,7 +114,7 @@ func SRT_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 	traceEnd := ctx.Trace("Srt", "SRT_InitTrace", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_InitTrace") {
-		cr = apissv8.Call4(
+		cr = apissv9.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
 			uintptr(unsafe.Pointer(c_ModeOuverture)),
 			uintptr(Module),
@@ -137,7 +137,7 @@ func SRT_SauvegarderReferentiel(Commentaire string) apicr.SsvCR {
 	traceEnd := ctx.Trace("Srt", "SRT_SauvegarderReferentiel", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_SauvegarderReferentiel") {
-		cr = apissv8.Call1(uintptr(unsafe.Pointer(c_Commentaire)))
+		cr = apissv9.Call1(uintptr(unsafe.Pointer(c_Commentaire)))
 		return cr
 	}
 	return apicr.SsvCR(cr)
@@ -159,7 +159,7 @@ func SRT_RechercherParMotCle(MotCle string, CadreRecherche uint32) ([]byte, apic
 	traceEnd := ctx.Trace("Srt", "SRT_RechercherParMotCle", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_RechercherParMotCle") {
-		cr = apissv8.Call4(
+		cr = apissv9.Call4(
 			uintptr(unsafe.Pointer(c_MotCle)),
 			uintptr(CadreRecherche),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -188,7 +188,7 @@ func SRT_RechercherParFiltre(Filtre string) ([]byte, apicr.SsvCR) {
 	traceEnd := ctx.Trace("Srt", "SRT_RechercherParFiltre", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_RechercherParFiltre") {
-		cr = apissv8.Call3(
+		cr = apissv9.Call3(
 			uintptr(unsafe.Pointer(c_Filtre)),
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
@@ -219,7 +219,7 @@ func SRT_ConsulterDonnee(Identifiant string, DateReference string, ZDonneesEntre
 	traceEnd := ctx.Trace("Srt", "SRT_ConsulterDonnee", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_ConsulterDonnee") {
-		cr = apissv8.Call6(
+		cr = apissv9.Call6(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(c_DateReference)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -248,7 +248,7 @@ func SRT_ModifierDonnee(Identifiant string, DateEffet string, ZDonneesEntree []b
 	traceEnd := ctx.Trace("Srt", "SRT_ModifierDonnee", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_ModifierDonnee") {
-		cr = apissv8.Call4(
+		cr = apissv9.Call4(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(c_DateEffet)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -271,7 +271,7 @@ func SRT_AnnulerModification(Identifiant string, ZDonneesEntree []byte) apicr.Ss
 	traceEnd := ctx.Trace("Srt", "SRT_AnnulerModification", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_AnnulerModification") {
-		cr = apissv8.Call3(
+		cr = apissv9.Call3(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -296,7 +296,7 @@ func SRT_ControlerDonnees(Identifiant string, DateReference string, ZDonneesEntr
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("SRT_ControlerDonnees") {
 		resultat := byte(0)
-		cr = apissv8.Call5(
+		cr = apissv9.Call5(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(c_DateReference)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -324,7 +324,7 @@ func SRT_AppliquerRegle(Identifiant string, ZDonneesEntree []byte) ([]byte, apic
 	traceEnd := ctx.Trace("Srt", "SRT_AppliquerRegle", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_AppliquerRegle") {
-		cr = apissv8.Call5(
+		cr = apissv9.Call5(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -351,7 +351,7 @@ func SRT_ControleComplet(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 	traceEnd := ctx.Trace("Srt", "SRT_ControleComplet", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("SRT_ControleComplet") {
-		cr = apissv8.Call4(
+		cr = apissv9.Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
 			uintptr(unsafe.Pointer(&bufferContent)),

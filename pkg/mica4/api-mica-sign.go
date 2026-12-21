@@ -22,8 +22,8 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
 // *** MICA_SignatureVitale ***
@@ -47,7 +47,7 @@ func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned
 
 	// Cette fonction est appelée en 2 temps :
 	// • D’abord pour récupérer les informations de la carte (informations de clé de signature),
-	cr = apissv8.Call7(
+	cr = apissv9.Call7(
 		uintptr(unsafe.Pointer(c_NomRessourceVitale)),
 		uintptr(ucIdSig), // (0 = pas de signature)
 		uintptr(0),       // (NULL = Pas de signature)
@@ -81,7 +81,7 @@ func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned
 	if !ctx.GetProc("MICA_SignatureVitale") {
 		return nil, nil, ctx.CrIni
 	}
-	cr = apissv8.Call7(
+	cr = apissv9.Call7(
 		uintptr(unsafe.Pointer(c_NomRessourceVitale)),
 		uintptr(ucIdSig),           // Type d'objet de sécurité (de type SIG-AMx) : 0x01 = SIG_AMO 0x02 = SIG_AMC
 		uintptr(len(dataToSigned)), // (NULL = Pas de signature)

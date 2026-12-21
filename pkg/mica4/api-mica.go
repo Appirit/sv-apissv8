@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
 type VitaleEtatCarte uint8
@@ -90,7 +90,7 @@ func MICA_LireVersion() (string, apicr.SsvCR) {
 	defer func() { traceEnd(crText(apicr.SsvCR(cr)), nil) }()
 
 	if ctx.GetProc("MICA_LireVersion") {
-		cr = apissv8.Call1(
+		cr = apissv9.Call1(
 			uintptr(unsafe.Pointer(&pcVersionMICA[0])),
 		)
 
@@ -110,7 +110,7 @@ func MICA_Terminer() apicr.SsvCR {
 	defer func() { traceEnd(crText(apicr.SsvCR(cr)), nil) }()
 
 	if ctx.GetProc("MICA_Terminer") {
-		cr = apissv8.Call0()
+		cr = apissv9.Call0()
 
 		return cr
 	}
@@ -135,15 +135,15 @@ func MICA_ControlePresenceCarteVitaleGet(NomRessourceVitale string) (string, int
 	pucNumSerie := make([]byte, 21) //LONGUEUR_NUM_SERIE+1, soit 21 caractères.
 	pucEtatCarte := byte(0xfe)
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		traceEnd := ctx.Logger.Trace("Mica", "MICA_ControlePresenceCarteVitale", NomRessourceVitale+",", nil)
+	if logger := apissv9.GetLogger(); logger != nil { // en cas de méthodes de débugage fournies
+		traceEnd := logger.Trace("Mica", "MICA_ControlePresenceCarteVitale", NomRessourceVitale+",", nil)
 		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
 			traceEnd(crText(apicr.SsvCR(cr)), fmt.Appendf(nil, "%d-%s N/S=%s", pucEtatCarte, EtatCarteText[VitaleEtatCarte(pucEtatCarte)], pucNumSerie))
 		}()
 	}
 
 	if ctx.GetProc("MICA_ControlePresenceCarteVitale") {
-		cr = apissv8.Call3(
+		cr = apissv9.Call3(
 			uintptr(unsafe.Pointer(c_NomRessourceVitale)),
 			uintptr(unsafe.Pointer(&pucNumSerie[0])),
 			uintptr(unsafe.Pointer(&pucEtatCarte)),
@@ -169,15 +169,15 @@ func MICA_ControlePresenceCarteVitaleTest(NomRessourceVitale string, numSerieACo
 	c_numSerieAControler := C.CString(numSerieAControler)
 	defer C.free(unsafe.Pointer(c_numSerieAControler))
 
-	if ctx.Logger != nil { // en cas de méthodes de débugage fournies
-		traceEnd := ctx.Logger.Trace("Mica", "MICA_ControlePresenceCarteVitale", NomRessourceVitale+","+numSerieAControler, nil)
+	if logger := apissv9.GetLogger(); logger != nil { // en cas de méthodes de débugage fournies
+		traceEnd := logger.Trace("Mica", "MICA_ControlePresenceCarteVitale", NomRessourceVitale+","+numSerieAControler, nil)
 		defer func() { // fonction déférée avec interprétation des résultats lors de l'appel uniquement
 			traceEnd(crText(apicr.SsvCR(cr)), fmt.Appendf(nil, "%d-%s", pucEtatCarte, EtatCarteText[VitaleEtatCarte(pucEtatCarte)]))
 		}()
 	}
 
 	if ctx.GetProc("MICA_ControlePresenceCarteVitale") {
-		cr = apissv8.Call3(
+		cr = apissv9.Call3(
 			uintptr(unsafe.Pointer(c_NomRessourceVitale)),
 			uintptr(unsafe.Pointer(c_numSerieAControler)),
 			uintptr(unsafe.Pointer(&pucEtatCarte)),

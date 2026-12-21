@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -19,15 +19,15 @@ func main() {
 
 	os.Chdir(must(filepath.Abs(`../../../testdata`))) // tous les outils nécessaires sont dans ce dossier
 
-
 	// logger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
 
 	// chargement des API SSV V8
-	must1(apissv8.NewSsv(nil, &loggerAgent))
-	defer apissv8.Finalize()
+	must1(apissv9.NewSsv(nil))
+	defer apissv9.Finalize()
 
-	groupsCps, cr := BinaryToGroupList(apissv8.SSV_LireCartePS(nil, "1234"))
+	groupsCps, cr := BinaryToGroupList(apissv9.SSV_LireCartePS(nil, []byte("1234")))
 	if cr == 0 {
 		// group1 := groupsCps.GetGroup(1)
 		groups2 := groupsCps.GetGroups(2)
@@ -57,7 +57,7 @@ func main() {
 		lotGroup.PrintDebug()
 		bin := lotGroup.ToBinary()
 		os.WriteFile("SSV_FormaterLot.in", bin, 0644)
-		lotFormate, cr2 := apissv8.SSV_FormaterLot(bin)
+		lotFormate, cr2 := apissv9.SSV_FormaterLot(bin)
 		cr = cr2
 		os.WriteFile("SSV_FormaterLotOut.in", lotFormate, 0644)
 	}

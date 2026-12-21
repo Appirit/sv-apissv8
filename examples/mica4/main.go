@@ -5,10 +5,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"github.com/Appirit/sv-apissv8.git/pkg/mica4"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	"github.com/Appirit/sv-apissv9.git/pkg/mica4"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -20,9 +20,10 @@ func main() {
 
 	// debuger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
 
 	// chargement des API SSV
-	must1(mica4.NewMica(&apissv8.SsvOptions{SesamIniFilename: apissv8.SentinelNone /*param null à l'init*/, NoLazyInit: true}, &loggerAgent))
+	must1(mica4.NewMica(&apissv9.SsvOptions{SesamIniFilename: apissv9.SentinelNone /*param null à l'init*/, NoLazyInit: true}))
 	defer mica4.Finalize()
 
 	version := MustCr(mica4.MICA_LireVersion())

@@ -1,9 +1,11 @@
-package apissv8
+package apissv9
 
 import (
 	"sync"
+	"sync/atomic"
+	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
 )
 
 // définition des ressources lecteurs nécessaires aux API SV
@@ -17,10 +19,10 @@ type Context struct {
 	sesamIniFilename string
 	LibFilename      string
 	procnameInit     string
+	handle           unsafe.Pointer // librairie chargée, propre à chaque API
 	once             sync.Once
 	Err              error
 	CrIni            apicr.SsvCR
-	Logger           Logger // peut être ajouté/supprimé au grès du débugage nécessaire
 }
 
 // type Context struct {
@@ -31,7 +33,6 @@ type Context struct {
 // options d'initialisation des API
 type SsvOptions struct {
 	SesamIniFilename string // [facultatif] Filename du "sesam.ini", default=./sesam.ini
-	LibPathname      string // [facultatif] répertoire des Dynamic Libraries, default=lib
 	NoLazyInit       bool   // initialisation l'instanciation (si err lors chargement, apparait desuite)
 }
 
@@ -43,10 +44,33 @@ type Logger interface {
 
 func noTrace(string, []byte) {}
 
-// Trace démarre une trace si un Logger est fourni ; la fonction retournée la termine.
+// logger statique, partagé par toutes les API (SSV, SRT, STS, MICA)
+var logger atomic.Pointer[Logger]
+
+// SetLogger définit (ou supprime avec nil) le Logger utilisé par toutes les API.
+// Peut être appelé à tout moment, avant ou après NewSsv/NewSrt/NewSts/NewMica,
+// pour ajouter/supprimer les traces au gré du débogage nécessaire.
+func SetLogger(l Logger) {
+	if l == nil {
+		logger.Store(nil)
+		return
+	}
+	logger.Store(&l)
+}
+
+// GetLogger retourne le Logger courant, ou nil si aucun n'est défini.
+func GetLogger() Logger {
+	if l := logger.Load(); l != nil {
+		return *l
+	}
+	return nil
+}
+
+// Trace démarre une trace si un Logger est défini ; la fonction retournée la termine.
 func (c *Context) Trace(api, method, params string, in []byte) func(cr string, out []byte) {
-	if c == nil || c.Logger == nil {
+	l := GetLogger()
+	if l == nil {
 		return noTrace
 	}
-	return c.Logger.Trace(api, method, params, in)
+	return l.Trace(api, method, params, in)
 }

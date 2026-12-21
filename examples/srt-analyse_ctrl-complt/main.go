@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apisrt3"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apisrt3"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -22,12 +22,13 @@ func main() {
 
 	// debuger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
 
 	// chargement des API SRT
 	if runtime.GOOS == "windows" {
-		must1(apisrt3.NewSrt(nil, &loggerAgent))
+		must1(apisrt3.NewSrt(nil))
 	} else {
-		must1(apisrt3.NewSrt(&apissv8.SsvOptions{SesamIniFilename: "./sesamx.ini", NoLazyInit: true}, &loggerAgent))
+		must1(apisrt3.NewSrt(&apissv9.SsvOptions{SesamIniFilename: "./sesamx.ini", NoLazyInit: true}))
 	}
 	defer apisrt3.Finalize()
 

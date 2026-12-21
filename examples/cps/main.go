@@ -1,14 +1,16 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
+	testdata "github.com/Appirit/sv-testdata"
+	"golang.org/x/term"
 )
 
 func main() {
@@ -28,27 +30,32 @@ func main() {
 	// return
 	// debuger : vidage et log
 	loggerAgent := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
 
 	traceEnd := loggerAgent.Trace("example", "main", "Début", nil)
 	// chargement des API SSV V8
-	must1(apissv8.NewSsv(nil, &loggerAgent))
-	defer apissv8.Finalize()
+	must1(apissv9.NewSsv(nil))
+	defer apissv9.Finalize()
 	traceEnd("instancié", nil)
 
 	// lire config
-	ver := MustCr(apissv8.SSV_LireConfig())
+	ver := MustCr(apissv9.SSV_LireConfig())
 	groups, _ := ssvutils.Unmarshal(ver)
 	groups.PrintDebug()
 
+	// saisie du code porteur CPS (masquée), effacé de la mémoire en fin de programme
+	codePorteur := []byte("1234")
+	defer clear(codePorteur)
+
 	// CPS
-	cps := MustCr(apissv8.SSV_LireCartePS(nil, "1234"))
+	cps := MustCr(apissv9.SSV_LireCartePS(nil, codePorteur))
 	os.WriteFile("cps.in", cps, 0644)
 
 	groupsCps, _ := ssvutils.Unmarshal(cps)
 	groupsCps.PrintDebug()
 
 	// Vitale
-	vitale := MustCr(apissv8.SSV_LireDroitsVitale(nil, "1234", "20120601"))
+	vitale := MustCr(apissv9.SSV_LireDroitsVitale(nil, codePorteur, "20120601"))
 	groupsVitale, _ := ssvutils.Unmarshal(vitale)
 	groupsVitale.PrintDebug()
 	traceEnd("final", nil)
@@ -61,6 +68,26 @@ func must[T any](val T, err error) T {
 		log.Fatal(err)
 	}
 	return val
+}
+
+// SaisirCodePorteur demande le code porteur de la CPS sur la console, sans l'afficher.
+// Le code est retourné en []byte pour pouvoir être effacé après usage.
+func SaisirCodePorteur() ([]byte, error) {
+	fd := int(os.Stdin.Fd())
+	if !term.IsTerminal(fd) {
+		return nil, fmt.Errorf("saisie du code porteur impossible : l'entrée standard n'est pas un terminal")
+	}
+	fmt.Print("Code porteur CPS : ")
+	code, err := term.ReadPassword(fd)
+	fmt.Println()
+	if err != nil {
+		return nil, fmt.Errorf("saisie du code porteur : %w", err)
+	}
+	if len(code) != 4 {
+		clear(code)
+		return nil, fmt.Errorf("code porteur invalide : 4 caractères attendus")
+	}
+	return code, nil
 }
 
 // retourne un SvBlocset (ensemble de blocs) depuis un fichier (carte virtuelle)

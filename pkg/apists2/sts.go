@@ -7,21 +7,21 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
-var ctx *apissv8.Context
+var ctx *apissv9.Context
 
 // Charger la DLL STS et l'initialiser
-func NewSts(options *apissv8.SsvOptions, logger apissv8.Logger) error {
+func NewSts(options *apissv9.SsvOptions) error {
 	var err error
 	// affectation de la var locale aux API SSV
-	ctx, err = apissv8.DefaultOptions(options, logger, "STS_InitLIB2", "stsw64.dll", "stsosx.framework", "libstslux64.so")
+	ctx, err = apissv9.DefaultOptions(options, "STS_InitLIB2", "stsw64.dll", "stsosx.framework", "libstslux64.so")
 	if err == nil {
 		// déclancher l'Initlib2()
 		if options != nil && options.NoLazyInit {
-			ctx.GetProc(apissv8.SentinelNone) // appel qui va déclancher uniquement l'InitLib2() sans appeler de méthode
+			ctx.GetProc(apissv9.SentinelNone) // appel qui va déclancher uniquement l'InitLib2() sans appeler de méthode
 			return ctx.Err                    // éventuelle erreur
 		}
 	}

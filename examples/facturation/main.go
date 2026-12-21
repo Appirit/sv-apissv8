@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git"
-	"gitlab.pyxdev.fr/noyau/go-libs/testdata"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
+	ssvutils "github.com/Appirit/sv-ssvutils.git"
+	testdata "github.com/Appirit/sv-testdata"
 )
 
 func main() {
@@ -21,22 +21,23 @@ func main() {
 
 	// debuger : vidage et log
 	debugDump := testdata.SimpleDebugApi{Path: "logs"}
+	apissv9.SetLogger(&debugDump) // logger statique, indépendant de NewSsv
 
 	// chargement des API SSV V8
-	must1(apissv8.NewSsv(nil, debugDump))
-	defer apissv8.Finalize()
+	must1(apissv9.NewSsv(nil))
+	defer apissv9.Finalize()
 
-	binCfg := MustCr(apissv8.SSV_LireConfig())
+	binCfg := MustCr(apissv9.SSV_LireConfig())
 	grpCfg := must(ssvutils.Unmarshal(binCfg))
 	grpCfg.PrintDebug()
 
-	cps := MustCr(apissv8.SSV_LireCartePS(nil, "1234"))
+	cps := MustCr(apissv9.SSV_LireCartePS(nil, []byte("1234")))
 	groupsCps := must(ssvutils.Unmarshal(cps))
 	group1 := groupsCps.GetGroup(1)
 	groups2 := groupsCps.GetGroups(2)
 	group2 := groups2[len(groups2)-1]
 	// dernier
-	groupsVitaleRaw := MustCr(apissv8.SSV_LireDroitsVitale(nil, "", "20120601"))
+	groupsVitaleRaw := MustCr(apissv9.SSV_LireDroitsVitale(nil, nil, "20120601"))
 	log.Printf("len = %d", len(groupsVitaleRaw))
 	groupsVitale := must(ssvutils.Unmarshal(groupsVitaleRaw)) //	DateConsultation : Cette date est fixe et doit respecter le format suivant : 20120601
 	group101 := groupsVitale.GetGroup(101)
@@ -132,13 +133,13 @@ func main() {
 	bin := fse.ToBinary()
 	// os.WriteFile(`logs\SSV_FormaterFacturesIn.in`, bin, 0644)
 
-	fseFrm := MustCr(apissv8.SSV_FormaterFactures('1', '3', 'T', bin))
+	fseFrm := MustCr(apissv9.SSV_FormaterFactures('1', '3', 'T', bin))
 	// os.WriteFile(`logs\SSV_FormaterFacturesOut.in`, bin, 0644)
-	fseChif := MustCr(apissv8.SSV_ChiffrerFacture(fseFrm))
-	fseVit := MustCr(apissv8.SSV_SignerFactureVitale(nil, fseChif))
+	fseChif := MustCr(apissv9.SSV_ChiffrerFacture(fseFrm))
+	fseVit := MustCr(apissv9.SSV_SignerFactureVitale(nil, fseChif))
 	NologSituation := group2.GetBytes(1)[0]
 
-	fseCpsBytes := MustCr(apissv8.SSV_SignerFactureCPS(nil, "", NologSituation, fseVit))
+	fseCpsBytes := MustCr(apissv9.SSV_SignerFactureCPS(nil, nil, NologSituation, fseVit))
 	fseCps := must(ssvutils.Unmarshal(fseCpsBytes))
 	fseCps.PrintDebug()
 	os.WriteFile("SSV_SignerFactureCPS.in", fseCpsBytes, 0644)

@@ -7,7 +7,7 @@ Wrapper d'API SSV avec dépendances minimales
 # Dependencies
 
 Dépendances locales :
-- gitlab.pyxdev.fr/noyau/go-libs/apissv8/pkg/apicr (décodage des codes erreursSésam Vitale)
+- github.com/Appirit/sv-apissv9/pkg/apicr (décodage des codes erreursSésam Vitale)
 
 # Vidages et logs
 

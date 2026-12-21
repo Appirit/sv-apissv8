@@ -7,8 +7,8 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/Appirit/sv-apissv8.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv8.git/pkg/apissv8"
+	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
+	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
 // // STS_InitLIB2 - Initialiser en mémoire toutes les données utiles au fonctionnement des STS
@@ -38,8 +38,8 @@ func STS_TermLIB() apicr.SsvCR {
 
 	traceEnd := ctx.Trace("Sts", "STS_TermLIB", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SSV_TermLIB") {
-		cr = apissv8.Call0()
+	if ctx.GetProc("STS_TermLIB") {
+		cr = apissv9.Call0()
 		return cr
 	}
 	return ctx.CrIni
@@ -55,7 +55,7 @@ func STS_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
 	if ctx.GetProc("STS_AllouerZoneMem") {
 
-		cr = apissv8.Call2(
+		cr = apissv9.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(length),
 		)
@@ -74,7 +74,7 @@ func STS_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 func STS_LibererZoneMem(ptr *byte) {
 
 	if ctx.GetProc("STS_LibererZoneMem") {
-		apissv8.Call1(uintptr(unsafe.Pointer(ptr)))
+		apissv9.Call1(uintptr(unsafe.Pointer(ptr)))
 	}
 }
 
@@ -91,7 +91,7 @@ func STS_LireVersion() ([]byte, apicr.SsvCR) {
 	traceEnd := ctx.Trace("Sts", "STS_LireVersion", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("STS_LireVersion") {
-		cr = apissv8.Call2(
+		cr = apissv9.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
@@ -115,7 +115,7 @@ func STS_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 	traceEnd := ctx.Trace("Sts", "STS_InitTrace", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
 	if ctx.GetProc("STS_InitTrace") {
-		cr = apissv8.Call4(
+		cr = apissv9.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
 			uintptr(unsafe.Pointer(c_ModeOuverture)),
 			uintptr(Module),
@@ -140,7 +140,7 @@ func STS_Assistance(MotifAppel byte, PorteeAppel uint16, ZDonneesEntree []byte) 
 	traceEnd := ctx.Trace("Sts", "STS_Assistance", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("STS_Assistance") {
-		cr = apissv8.Call6(
+		cr = apissv9.Call6(
 			uintptr(MotifAppel),
 			uintptr(PorteeAppel),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -168,7 +168,7 @@ func STS_Tarification(MotifAppel byte, ZDonneesEntree []byte) ([]byte, apicr.Ssv
 	traceEnd := ctx.Trace("Sts", "STS_Tarification", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
 	if ctx.GetProc("STS_Tarification") {
-		cr = apissv8.Call5(
+		cr = apissv9.Call5(
 			uintptr(MotifAppel),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
