@@ -203,6 +203,9 @@ func (ctx *Context) Init() error {
 
 		var csesamIniFilename *C.char = nil
 		if ctx.sesamIniFilename != SentinelNone {
+			if ctx.initErr = localiserSesamIni(ctx.sesamIniFilename); ctx.initErr != nil {
+				return
+			}
 			csesamIniFilename = C.CString(ctx.sesamIniFilename)
 			defer C.free(unsafe.Pointer(csesamIniFilename))
 		}

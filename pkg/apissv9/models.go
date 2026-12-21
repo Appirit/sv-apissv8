@@ -36,7 +36,7 @@ type Context struct {
 
 // options d'initialisation des API
 type SsvOptions struct {
-	SesamIniFilename string // [facultatif] Filename du "sesam.ini", default=./sesam.ini
+	SesamIniFilename string // [facultatif] Filename du "sesam.ini", default=./data/sesam.ini ; <local> y est remplacé par le dossier courant
 	NoLazyInit       bool   // initialisation l'instanciation (si err lors chargement, apparait desuite)
 }
 

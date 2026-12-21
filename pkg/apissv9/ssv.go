@@ -26,7 +26,7 @@ func DefaultOptions(options *SsvOptions, procnameInit, libWin, libMAC, libLinux 
 	}
 	// valeurs par défaut
 	if options.SesamIniFilename == "" {
-		options.SesamIniFilename = "./sesam.ini" // relatif
+		options.SesamIniFilename = "./data/sesam.ini" // relatif
 	}
 	var libFilename string
 	switch runtime.GOOS {
