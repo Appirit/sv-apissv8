@@ -53,7 +53,7 @@ func main() {
 	slot := must(crypto.NewFromFirstTokenRessource())
 
 	log.Printf("is pin=%t\n", slot.IsPinLogged())
-	slot.Login("1234")
+	slot.Login([]byte("1234"))
 
 	cps := MustCr(apissv9.SSV_LireCartePS(nil, []byte("1234")))
 	groupsCps, _ := ssvutils.Unmarshal(cps)

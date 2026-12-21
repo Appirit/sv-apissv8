@@ -21,8 +21,7 @@ func NewSts(options *apissv9.SsvOptions) error {
 	if err == nil {
 		// déclancher l'Initlib2()
 		if options != nil && options.NoLazyInit {
-			ctx.GetProc(apissv9.SentinelNone) // appel qui va déclancher uniquement l'InitLib2() sans appeler de méthode
-			return ctx.Err                    // éventuelle erreur
+			return ctx.Init() // sans appeler de méthode
 		}
 	}
 

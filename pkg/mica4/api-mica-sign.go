@@ -3,17 +3,16 @@ package mica4
 /*
 #include <stdlib.h>
 
-#define TAILLE_MAX_CLE_MERE_V2  32
-
+// manuel MICA-MP-001 v3.6, § 4.3.2
 struct T_InfosCarte {
-short	typeCarte; 		// Type de la carte
-char	natureCarte;	// Nature de la carte
-char	dummy;			// Nature de la carte
-char	atr[32];		// ATR de la carte sur 32 octets cadrée à gauche
-short	longueurAtr;	// Longueur de l'Atr
-char	numSerie[22];	// Numéro de série logique de la carte au format décimal
-short	numEncarteur;	// Numéro de fabricant uniquement pour les cartes SCOT
-char	cleMereV2[TAILLE_MAX_CLE_MERE_V2]; // Clé mère d'une carte Vitale 2
+	short typeCarte;     // Type de la carte
+	char  natureCarte;   // Nature de la carte
+	char  atr[33];       // ATR de la carte sur 32 octets cadrée à gauche
+	short longueurAtr;   // Longueur de l'Atr
+	char  numSerie[21];  // Numéro de série logique de la carte au format décimal
+	short numEncarteur;  // Numéro de fabricant uniquement pour les cartes SCOT
+	char  cleMereV2[32]; // Clé mère d'une carte Vitale 2 (TAILLE_MAX_CLE_MERE_V2, valeur absente du manuel)
+	char  reserve[256];  // marge, si TAILLE_MAX_CLE_MERE_V2 est supérieur à 32
 };
 
 */
@@ -23,10 +22,16 @@ import (
 	"unsafe"
 
 	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
-// *** MICA_SignatureVitale ***
+const (
+	errTailleDonnees apicr.SsvCR = 0xA10A // MICA_ERR_P_TAILLEDON
+
+	tailleMaxDonnees   = 256 // TAILLE_MAX_DONNEES_SIG_VITALE
+	tailleMinSignature = 256 // zone de signature toujours assez grande, même si la carte change entre les 2 appels
+)
+
+// *** MICA_SignatureVitale *** Signer de 9 à 256 octets de données avec la carte Vitale
 // unsigned short MICA_SignatureVitale(char * pcNomRessourceVitale, unsigned char ucIdSig,unsigned short usTailleDonnees,unsigned char * pucDonnees,unsigned short * pusTailleSignature,unsigned char * pucSignature,T_InfosCarte * pInfosCarte )
 func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned []byte) ([]byte, *T_InfosCarte, apicr.SsvCR) {
 	var cr apicr.SsvCR
@@ -36,67 +41,69 @@ func MICA_SignatureVitale(resourceName string, ucIdSig VitaleIdSig, dataToSigned
 
 	traceEnd := ctx.Trace("Mica", "MICA_SignatureVitale", fmt.Sprintf("%s, IdSig=%d", resourceName, ucIdSig), nil)
 	var traceOut []byte
-	defer func() { traceEnd(crText(apicr.SsvCR(cr)), traceOut) }()
+	defer func() { traceEnd(crText(cr), traceOut) }()
+
+	// contrôle non fait par MICA : une taille nulle signifie « pas de signature »
+	// et une taille supérieure à 65535 serait tronquée
+	if len(dataToSigned) == 0 || len(dataToSigned) > tailleMaxDonnees {
+		cr = errTailleDonnees
+		return nil, nil, cr
+	}
+
+	proc, crIni := ctx.GetProc("MICA_SignatureVitale")
+	if crIni != 0 {
+		cr = crIni
+		return nil, nil, cr
+	}
 
 	var infoCarteC C.struct_T_InfosCarte
-	pusTailleSignature := 0
+	var tailleSignature uint16
 
-	if !ctx.GetProc("MICA_SignatureVitale") {
-		return nil, nil, ctx.CrIni
-	}
-
-	// Cette fonction est appelée en 2 temps :
-	// • D’abord pour récupérer les informations de la carte (informations de clé de signature),
-	cr = apissv9.Call7(
+	// 1er appel, sans données : informations de la carte et taille de la signature
+	cr = proc.Call7(
 		uintptr(unsafe.Pointer(c_NomRessourceVitale)),
-		uintptr(ucIdSig), // (0 = pas de signature)
-		uintptr(0),       // (NULL = Pas de signature)
-		uintptr(unsafe.Pointer(nil)),
-		uintptr(unsafe.Pointer(&pusTailleSignature)),
-		uintptr(0), // (NULL = Pas de signature)
+		uintptr(ucIdSig),
+		uintptr(0), // pas de signature
+		uintptr(0), // NULL
+		uintptr(unsafe.Pointer(&tailleSignature)),
+		uintptr(0), // NULL
 		uintptr(unsafe.Pointer(&infoCarteC)),
 	)
-
 	if cr != 0 {
-		return nil, nil, apicr.SsvCR(cr)
+		return nil, nil, cr
 	}
 
-	infoCarte := T_InfosCarte{
-		TypeCarte:    VitaleTypeCarte(infoCarteC.typeCarte),
-		NatureCarte:  VitaleNature(infoCarteC.natureCarte),
-		LongueurAtr:  int(infoCarteC.longueurAtr),
-		NumSerie:     C.GoString(&infoCarteC.numSerie[0]),
-		NumEncarteur: int(infoCarteC.numEncarteur),
-		CleMereV2:    C.GoString(&infoCarteC.cleMereV2[0]),
-	}
-
-	src := (*[1 << 30]byte)(unsafe.Pointer(&infoCarteC.atr[0])) // pointeur []byte en Go (pas d'allocation)
-	infoCarte.Atr = make([]byte, infoCarte.LongueurAtr)
-	copy(infoCarte.Atr, src[:infoCarte.LongueurAtr])
-
-	// Cette fonction est appelée en 2 temps :
-	// • Ensuite pour le processus de signature (buffer de données).
-	signature := make([]byte, pusTailleSignature) // Signature de la carte (sur 8 octets). 	L’application cliente de MICA doit 	obligatoirement allouer en entrée le buffer pucDonnees avec 8 octets minimum pour 	permettre à la fonction de recopier la signature
-
-	if !ctx.GetProc("MICA_SignatureVitale") {
-		return nil, nil, ctx.CrIni
-	}
-	cr = apissv9.Call7(
+	// 2ème appel : signature des données
+	signature := make([]byte, max(int(tailleSignature), tailleMinSignature))
+	cr = proc.Call7(
 		uintptr(unsafe.Pointer(c_NomRessourceVitale)),
-		uintptr(ucIdSig),           // Type d'objet de sécurité (de type SIG-AMx) : 0x01 = SIG_AMO 0x02 = SIG_AMC
-		uintptr(len(dataToSigned)), // (NULL = Pas de signature)
+		uintptr(ucIdSig),
+		uintptr(len(dataToSigned)),
 		uintptr(unsafe.Pointer(&dataToSigned[0])),
-		uintptr(unsafe.Pointer(&pusTailleSignature)),
+		uintptr(unsafe.Pointer(&tailleSignature)),
 		uintptr(unsafe.Pointer(&signature[0])),
 		uintptr(unsafe.Pointer(&infoCarteC)),
 	)
-
 	if cr != 0 {
-		traceOut = src[:infoCarte.LongueurAtr]
-		return nil, nil, apicr.SsvCR(cr)
+		return nil, nil, cr
 	}
 
+	signature = signature[:min(int(tailleSignature), len(signature))]
 	traceOut = signature
+	return signature, newInfosCarte(&infoCarteC), 0
+}
 
-	return signature, &infoCarte, 0
+// newInfosCarte copie les informations en données GO, sans dépasser la taille des champs
+func newInfosCarte(c *C.struct_T_InfosCarte) *T_InfosCarte {
+	atr := C.GoBytes(unsafe.Pointer(&c.atr[0]), C.int(len(c.atr)))
+	atr = atr[:max(0, min(int(c.longueurAtr), len(atr)))]
+	return &T_InfosCarte{
+		TypeCarte:    VitaleTypeCarte(c.typeCarte),
+		NatureCarte:  VitaleNature(c.natureCarte),
+		Atr:          atr,
+		LongueurAtr:  len(atr),
+		NumSerie:     chaine(C.GoBytes(unsafe.Pointer(&c.numSerie[0]), C.int(len(c.numSerie)))),
+		NumEncarteur: int(c.numEncarteur),
+		CleMereV2:    chaine(C.GoBytes(unsafe.Pointer(&c.cleMereV2[0]), C.int(len(c.cleMereV2)))),
+	}
 }

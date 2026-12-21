@@ -23,7 +23,7 @@ func main() {
 	apissv9.SetLogger(&loggerAgent) // logger statique, indépendant de NewSsv
 
 	// chargement des API SSV
-	must1(mica4.NewMica(&apissv9.SsvOptions{SesamIniFilename: apissv9.SentinelNone /*param null à l'init*/, NoLazyInit: true}))
+	must1(mica4.NewMica(&apissv9.SsvOptions{NoLazyInit: true}))
 	defer mica4.Finalize()
 
 	version := MustCr(mica4.MICA_LireVersion())
@@ -34,7 +34,7 @@ func main() {
 	if cr == 0 {
 		log.Printf("N/S vitale : %s, etat: %s", nserie, mica4.EtatCarteText[mica4.VitaleEtatCarte(etat)])
 	} else {
-		log.Print(apicr.ToError(cr).Error())
+		log.Print(mica4.ToError(cr).Error())
 		return
 	}
 
@@ -42,7 +42,7 @@ func main() {
 	if cr == 0 {
 		log.Printf("N/S vitale : %s, etat: %s", nserie, mica4.EtatCarteText[mica4.VitaleEtatCarte(etat)])
 	} else {
-		log.Print(apicr.ToError(cr).Error())
+		log.Print(mica4.ToError(cr).Error())
 		return
 	}
 
@@ -73,7 +73,7 @@ func must[T any](val T, err error) T {
 func MustCr[T any](val T, cr apicr.SsvCR) T {
 	if cr != 0 {
 		log.Println("***********************************************************")
-		log.Fatal(apicr.ToError(cr).Error())
+		log.Fatal(mica4.ToError(cr).Error())
 	}
 	return val
 }

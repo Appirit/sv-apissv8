@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
 // // STS_InitLIB2 - Initialiser en mémoire toutes les données utiles au fonctionnement des STS
@@ -38,11 +37,13 @@ func STS_TermLIB() apicr.SsvCR {
 
 	traceEnd := ctx.Trace("Sts", "STS_TermLIB", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("STS_TermLIB") {
-		cr = apissv9.Call0()
+	proc, crIni := ctx.GetProc("STS_TermLIB")
+	if crIni == 0 {
+		cr = proc.Call0()
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // STS_AllouerZoneMem - Réserver une zone en mémoire
@@ -53,9 +54,10 @@ func STS_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "STS_AllouerZoneMem", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("STS_AllouerZoneMem") {
+	proc, crIni := ctx.GetProc("STS_AllouerZoneMem")
+	if crIni == 0 {
 
-		cr = apissv9.Call2(
+		cr = proc.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(length),
 		)
@@ -66,15 +68,17 @@ func STS_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 		}
 		return nil, cr
 	}
-	return nil, ctx.CrIni
+	cr = crIni
+	return nil, cr
 }
 
 // STS_LibererZoneMem - Libérer toutes les zones de mémoire vive réservées par l’intermédiaire des STS
 // void STS_LibererZoneMem ( void * ZDonneesEntree );
 func STS_LibererZoneMem(ptr *byte) {
 
-	if ctx.GetProc("STS_LibererZoneMem") {
-		apissv9.Call1(uintptr(unsafe.Pointer(ptr)))
+	proc, crIni := ctx.GetProc("STS_LibererZoneMem")
+	if crIni == 0 {
+		proc.Call1(uintptr(unsafe.Pointer(ptr)))
 	}
 }
 
@@ -90,15 +94,17 @@ func STS_LireVersion() ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Sts", "STS_LireVersion", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("STS_LireVersion") {
-		cr = apissv9.Call2(
+	proc, crIni := ctx.GetProc("STS_LireVersion")
+	if crIni == 0 {
+		cr = proc.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // STS_InitTrace - Activer le mode de fonctionnement «trace» prévu pour l’analyse des problèmes de mise en oeuvre des STS par le support technique du GIE SESAM-Vitale.
@@ -114,8 +120,9 @@ func STS_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 	traceEnd := ctx.Trace("Sts", "STS_InitTrace", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("STS_InitTrace") {
-		cr = apissv9.Call4(
+	proc, crIni := ctx.GetProc("STS_InitTrace")
+	if crIni == 0 {
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
 			uintptr(unsafe.Pointer(c_ModeOuverture)),
 			uintptr(Module),
@@ -124,7 +131,8 @@ func STS_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // STS_Assistance - Aide à la tarification complémentaire. Elle peut être appelée dès que les données complémentaires du bénéficiaire sont connues.
@@ -139,8 +147,9 @@ func STS_Assistance(MotifAppel byte, PorteeAppel uint16, ZDonneesEntree []byte) 
 
 	traceEnd := ctx.Trace("Sts", "STS_Assistance", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("STS_Assistance") {
-		cr = apissv9.Call6(
+	proc, crIni := ctx.GetProc("STS_Assistance")
+	if crIni == 0 {
+		cr = proc.Call6(
 			uintptr(MotifAppel),
 			uintptr(PorteeAppel),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -151,7 +160,8 @@ func STS_Assistance(MotifAppel byte, PorteeAppel uint16, ZDonneesEntree []byte) 
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // STS_Tarification - Calculer les montants remboursables par la complémentaire pour chaque acte de la facture ainsi que pour son total.
@@ -167,8 +177,9 @@ func STS_Tarification(MotifAppel byte, ZDonneesEntree []byte) ([]byte, apicr.Ssv
 
 	traceEnd := ctx.Trace("Sts", "STS_Tarification", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("STS_Tarification") {
-		cr = apissv9.Call5(
+	proc, crIni := ctx.GetProc("STS_Tarification")
+	if crIni == 0 {
+		cr = proc.Call5(
 			uintptr(MotifAppel),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -178,5 +189,6 @@ func STS_Tarification(MotifAppel byte, ZDonneesEntree []byte) ([]byte, apicr.Ssv
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }

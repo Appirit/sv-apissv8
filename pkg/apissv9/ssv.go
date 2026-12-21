@@ -42,7 +42,6 @@ func DefaultOptions(options *SsvOptions, procnameInit, libWin, libMAC, libLinux 
 		sesamIniFilename: options.SesamIniFilename,
 		procnameInit:     procnameInit,
 		LibFilename:      path.Join(libDir, libFilename),
-		CrIni:            apicr.CrLoadInitLib, // si cette erreur persiste après le 1er appel => erreur avant Initlib2() / Cf. ctx.err
 	}
 
 	// forcer les chemin absolues
@@ -62,7 +61,8 @@ func DefaultOptions(options *SsvOptions, procnameInit, libWin, libMAC, libLinux 
 	return ctx, nil
 }
 
-// Charger la DLL STS et l'initialiser
+// Charger la DLL SSV et l'initialiser.
+// À appeler une fois au démarrage, avant de lancer les goroutines qui utilisent les API.
 func NewSsv(options *SsvOptions) error {
 	var err error
 	// affectation de la var locale aux API SSV
@@ -70,15 +70,15 @@ func NewSsv(options *SsvOptions) error {
 	if err == nil {
 		// déclancher l'Initlib2()
 		if options != nil && options.NoLazyInit {
-			ctx.GetProc(SentinelNone) // appel qui va déclancher uniquement l'InitLib2() sans appeler de méthode
-			return ctx.Err            // éventuelle erreur
+			return ctx.Init() // sans appeler de méthode
 		}
 	}
 
 	return err
 }
 
-// termine une session avec les API SSV
+// termine une session avec les API SSV.
+// À appeler quand plus aucun appel n'est en cours, y compris SSV_AttendreEvenementCarte.
 func Finalize() {
 	SSV_TermLIB()
 	// syscall.FreeLibrary(syscall.Handle(ctx.hndl))

@@ -15,14 +15,18 @@ type LecteurCartes struct {
 	// NomRessourceLecteur uintptr
 }
 
+// Context est utilisable par plusieurs goroutines
 type Context struct {
 	sesamIniFilename string
 	LibFilename      string
 	procnameInit     string
-	handle           unsafe.Pointer // librairie chargée, propre à chaque API
+	CrText           func(apicr.SsvCR) string // [facultatif] libellé des codes retour, si différent de apicr.CrText
+	InitNonBloquant  func(apicr.SsvCR) bool   // [facultatif] avertissements de l'initialisation à ignorer
+	handle           unsafe.Pointer           // librairie chargée, propre à chaque API
 	once             sync.Once
-	Err              error
-	CrIni            apicr.SsvCR
+	initErr          error                 // résultat de Init, figé ensuite
+	initCr           apicr.SsvCR           // idem
+	lastErr          atomic.Pointer[error] // cf. LastError
 }
 
 // type Context struct {
@@ -38,6 +42,7 @@ type SsvOptions struct {
 
 // Logger trace les appels d'API : Trace est appelée en début d'API,
 // la fonction retournée en fin d'API (code retour et données en sortie).
+// Le Logger doit accepter les appels simultanés si les API sont utilisées par plusieurs goroutines.
 type Logger interface {
 	Trace(api, method, params string, in []byte) (end func(cr string, out []byte))
 }

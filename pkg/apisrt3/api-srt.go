@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
-	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
 )
 
 // // SRT_InitLIB2 - La fonction STS_InitLIB2 a pour objet d’initialiser en mémoire toutes les données utiles au fonctionnement des STS, en particulier de charger le contenu des fichiers de tables externes.
@@ -38,11 +37,13 @@ func SRT_TermLIB() apicr.SsvCR {
 
 	traceEnd := ctx.Trace("Srt", "SRT_TermLIB", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SRT_TermLIB") {
-		cr = apissv9.Call0()
+	proc, crIni := ctx.GetProc("SRT_TermLIB")
+	if crIni == 0 {
+		cr = proc.Call0()
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SRT_AllouerZoneMem - La fonction SRT_AllouerZoneMem permet de réserver une zone en mémoire vive pour l’alimenter avec des groupes de données attendus en entrée par une fonction de donnée ou de contrôle.
@@ -53,8 +54,9 @@ func SRT_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SRT_AllouerZoneMem", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SRT_AllouerZoneMem") {
-		cr = apissv9.Call2(
+	proc, crIni := ctx.GetProc("SRT_AllouerZoneMem")
+	if crIni == 0 {
+		cr = proc.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(length),
 		)
@@ -65,14 +67,16 @@ func SRT_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 		}
 		return nil, cr
 	}
-	return nil, ctx.CrIni
+	cr = crIni
+	return nil, cr
 }
 
 // SRT_LibererZoneMem - La fonction SRT_LibererZoneMem permet de libérer toutes les zones de mémoire vive réservées par l’intermédiaire des SRT
 // void SRT_LibererZoneMem ( void * ZDonneesEntree );
 func SRT_LibererZoneMem(ptr *byte) {
-	if ctx.GetProc("SRT_LibererZoneMem") {
-		apissv9.Call1(uintptr(unsafe.Pointer(ptr)))
+	proc, crIni := ctx.GetProc("SRT_LibererZoneMem")
+	if crIni == 0 {
+		proc.Call1(uintptr(unsafe.Pointer(ptr)))
 	}
 }
 
@@ -88,8 +92,9 @@ func SRT_LireVersion() ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Srt", "SRT_LireVersion", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SRT_LireVersion") {
-		cr = apissv9.Call2(
+	proc, crIni := ctx.GetProc("SRT_LireVersion")
+	if crIni == 0 {
+		cr = proc.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
@@ -97,7 +102,8 @@ func SRT_LireVersion() ([]byte, apicr.SsvCR) {
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SRT_InitTrace - La fonction SRT_InitTrace permet d’activer le mode de fonctionnement «trace» prévu pour l’analyse des problèmes de mise en oeuvre des SRT par le support technique du GIE SESAM-Vitale.
@@ -113,8 +119,9 @@ func SRT_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 	traceEnd := ctx.Trace("Srt", "SRT_InitTrace", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SRT_InitTrace") {
-		cr = apissv9.Call4(
+	proc, crIni := ctx.GetProc("SRT_InitTrace")
+	if crIni == 0 {
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
 			uintptr(unsafe.Pointer(c_ModeOuverture)),
 			uintptr(Module),
@@ -123,7 +130,8 @@ func SRT_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SRT_SauvegarderReferentiel - La fonction SRT_SauvegarderReferentiel permet d’enregistrer dans le fichier modrefv2.srt les modifications apportées par le PS au référentiel électronique.
@@ -136,11 +144,13 @@ func SRT_SauvegarderReferentiel(Commentaire string) apicr.SsvCR {
 
 	traceEnd := ctx.Trace("Srt", "SRT_SauvegarderReferentiel", "", nil)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SRT_SauvegarderReferentiel") {
-		cr = apissv9.Call1(uintptr(unsafe.Pointer(c_Commentaire)))
+	proc, crIni := ctx.GetProc("SRT_SauvegarderReferentiel")
+	if crIni == 0 {
+		cr = proc.Call1(uintptr(unsafe.Pointer(c_Commentaire)))
 		return cr
 	}
-	return apicr.SsvCR(cr)
+	cr = crIni
+	return cr
 }
 
 // SRT_RechercherParMotCle - La fonction SRT_RechercherParMotCle permet de rechercher, dans l’image du référentiel électronique en mémoire vive, le code d’un ou plusieurs actes. Le critère de recherche de cette fonction est l’apparition d’un mot dans l’un des champs textuels rattachés à l’acte dans le référentiel électronique. Ce mot est appelé mot clé.
@@ -158,8 +168,9 @@ func SRT_RechercherParMotCle(MotCle string, CadreRecherche uint32) ([]byte, apic
 
 	traceEnd := ctx.Trace("Srt", "SRT_RechercherParMotCle", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SRT_RechercherParMotCle") {
-		cr = apissv9.Call4(
+	proc, crIni := ctx.GetProc("SRT_RechercherParMotCle")
+	if crIni == 0 {
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(c_MotCle)),
 			uintptr(CadreRecherche),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -169,7 +180,8 @@ func SRT_RechercherParMotCle(MotCle string, CadreRecherche uint32) ([]byte, apic
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SRT_RechercherParFiltre - La fonction SRT_RechercherParFiltre permet de rechercher, dans l’image du référentiel électronique en mémoire vive, les codes des actes commençant par les mêmes caractères. Ces caractères sont appelés filtre.
@@ -187,8 +199,9 @@ func SRT_RechercherParFiltre(Filtre string) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Srt", "SRT_RechercherParFiltre", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SRT_RechercherParFiltre") {
-		cr = apissv9.Call3(
+	proc, crIni := ctx.GetProc("SRT_RechercherParFiltre")
+	if crIni == 0 {
+		cr = proc.Call3(
 			uintptr(unsafe.Pointer(c_Filtre)),
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
@@ -197,7 +210,8 @@ func SRT_RechercherParFiltre(Filtre string) ([]byte, apicr.SsvCR) {
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SRT_ConsulterDonnee - La fonction SRT_ConsulterDonnee permet de rechercher une information relative au code d’un acte ou à une donnée connexe du référentiel électronique.
@@ -218,8 +232,9 @@ func SRT_ConsulterDonnee(Identifiant string, DateReference string, ZDonneesEntre
 
 	traceEnd := ctx.Trace("Srt", "SRT_ConsulterDonnee", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SRT_ConsulterDonnee") {
-		cr = apissv9.Call6(
+	proc, crIni := ctx.GetProc("SRT_ConsulterDonnee")
+	if crIni == 0 {
+		cr = proc.Call6(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(c_DateReference)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -231,7 +246,8 @@ func SRT_ConsulterDonnee(Identifiant string, DateReference string, ZDonneesEntre
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SRT_ModifierDonnee - La fonction SRT_ModifierDonnee permet de modifier voire d’ajouter une donnée dans le référentiel électronique. Seul le retour de la fonction permet de vérifier que la modification a été effectivement prise en compte :
@@ -247,8 +263,9 @@ func SRT_ModifierDonnee(Identifiant string, DateEffet string, ZDonneesEntree []b
 
 	traceEnd := ctx.Trace("Srt", "SRT_ModifierDonnee", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SRT_ModifierDonnee") {
-		cr = apissv9.Call4(
+	proc, crIni := ctx.GetProc("SRT_ModifierDonnee")
+	if crIni == 0 {
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(c_DateEffet)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -257,7 +274,8 @@ func SRT_ModifierDonnee(Identifiant string, DateEffet string, ZDonneesEntree []b
 
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SRT_AnnulerModification - La fonction SRT_AnnulerModification permet d’annuler une modification préalablement effectuée dans le référentiel électronique. Seul le retour de la fonction permet de vérifier que l’annulation a été effectivement prise en compte :
@@ -270,15 +288,17 @@ func SRT_AnnulerModification(Identifiant string, ZDonneesEntree []byte) apicr.Ss
 
 	traceEnd := ctx.Trace("Srt", "SRT_AnnulerModification", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SRT_AnnulerModification") {
-		cr = apissv9.Call3(
+	proc, crIni := ctx.GetProc("SRT_AnnulerModification")
+	if crIni == 0 {
+		cr = proc.Call3(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
 		)
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SRT_ControlerDonnees - La fonction SRT_ControlerDonnees permet de vérifier d’après la réglementation en vigueur :
@@ -294,9 +314,10 @@ func SRT_ControlerDonnees(Identifiant string, DateReference string, ZDonneesEntr
 
 	traceEnd := ctx.Trace("Srt", "SRT_ControlerDonnees", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(apicr.SsvCR(cr)), nil) }()
-	if ctx.GetProc("SRT_ControlerDonnees") {
+	proc, crIni := ctx.GetProc("SRT_ControlerDonnees")
+	if crIni == 0 {
 		resultat := byte(0)
-		cr = apissv9.Call5(
+		cr = proc.Call5(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(c_DateReference)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
@@ -305,7 +326,8 @@ func SRT_ControlerDonnees(Identifiant string, DateReference string, ZDonneesEntr
 		)
 		return resultat, cr
 	}
-	return 0, ctx.CrIni
+	cr = crIni
+	return 0, cr
 }
 
 // SRT_AppliquerRegle - La fonction SRT_AppliquerRegle permet d’appliquer des algorithmes (règles) déterminant la valeur d’informations entrant dans la constitution de la Facture, dans le respect de la réglementation et de la tarification définie par l’AMO.
@@ -323,8 +345,9 @@ func SRT_AppliquerRegle(Identifiant string, ZDonneesEntree []byte) ([]byte, apic
 
 	traceEnd := ctx.Trace("Srt", "SRT_AppliquerRegle", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SRT_AppliquerRegle") {
-		cr = apissv9.Call5(
+	proc, crIni := ctx.GetProc("SRT_AppliquerRegle")
+	if crIni == 0 {
+		cr = proc.Call5(
 			uintptr(unsafe.Pointer(c_Identifiant)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -335,7 +358,8 @@ func SRT_AppliquerRegle(Identifiant string, ZDonneesEntree []byte) ([]byte, apic
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SRT_ControleComplet - La fonction SRT_ControleComplet permet de contrôler le respect de la réglementation et de la tarification définie par l’AMO sur la partie des données d’une Facture codée selon la CCAM (actes et déplacements associés), avant de mettre en forme cette dernière à l’aide des SSV.
@@ -350,8 +374,9 @@ func SRT_ControleComplet(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Srt", "SRT_ControleComplet", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SRT_ControleComplet") {
-		cr = apissv9.Call4(
+	proc, crIni := ctx.GetProc("SRT_ControleComplet")
+	if crIni == 0 {
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -361,5 +386,6 @@ func SRT_ControleComplet(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }

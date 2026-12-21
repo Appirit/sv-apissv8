@@ -6,6 +6,7 @@ package apissv9
 */
 import "C"
 import (
+	"runtime"
 	"unsafe"
 
 	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
@@ -23,9 +24,10 @@ func SSV_AjouterSignatureAssureFacture(ZDonneesEntree []byte) ([]byte, apicr.Ssv
 
 	traceEnd := ctx.Trace("Ssv", "SSV_AjouterSignatureAssureFacture", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_AjouterSignatureAssureFacture") {
+	proc, crIni := ctx.GetProc("SSV_AjouterSignatureAssureFacture")
+	if crIni == 0 {
 
-		cr = Call4(
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -34,7 +36,8 @@ func SSV_AjouterSignatureAssureFacture(ZDonneesEntree []byte) ([]byte, apicr.Ssv
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_AllouerZoneMem - La fonction Allouer Zone Mémoire a un rôle purement technique : elle permet d’allouer, autrement dit de réserver une zone ou partie de la mémoire du poste de travail pour y écrire les données à passer en entrée d’un Service SESAM-Vitale.
@@ -45,8 +48,9 @@ func SSV_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_AllouerZoneMem", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_AllouerZoneMem") {
-		cr = Call2(
+	proc, crIni := ctx.GetProc("SSV_AllouerZoneMem")
+	if crIni == 0 {
+		cr = proc.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(length),
 		)
@@ -57,7 +61,8 @@ func SSV_AllouerZoneMem(length int) ([]byte, apicr.SsvCR) {
 		}
 		return nil, cr
 	}
-	return nil, ctx.CrIni
+	cr = crIni
+	return nil, cr
 }
 
 // SSV_CalculerHashFactureAssure - La signature d’une Facture via l’application carte Vitale sollicite les fonctions Calculer Hash Facture Assure et Ajouter Signature Assure Facture des Services SESAM-Vitale.
@@ -75,9 +80,10 @@ func SSV_CalculerHashFactureAssure(NumSerie string, ZDonneesEntree []byte) ([]by
 
 	traceEnd := ctx.Trace("Ssv", "SSV_CalculerHashFactureAssure", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_CalculerHashFactureAssure") {
+	proc, crIni := ctx.GetProc("SSV_CalculerHashFactureAssure")
+	if crIni == 0 {
 
-		cr = Call5(
+		cr = proc.Call5(
 			uintptr(unsafe.Pointer(c_NumSerie)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -87,83 +93,8 @@ func SSV_CalculerHashFactureAssure(NumSerie string, ZDonneesEntree []byte) ([]by
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
-}
-
-// SSV_ChargerAppli - Le progiciel de santé du poste de travail doit permettre au Professionnel de Santé de charger, sur le lecteur, une application ou de mettre à jour l’application déjà implémentée.
-// unsigned short SSV_ChargerAppli(const char* NomRessourceLecteur,short NbZDonneesEntree,void** TZDonneesEntree,size_t* TTailleDonneesEntree)
-func SSV_ChargerAppli(lecteur *LecteurCartes, ZDonneesEntree []byte) apicr.SsvCR {
-	var cr apicr.SsvCR
-
-	traceEnd := ctx.Trace("Ssv", "SSV_ChargerAppli", "", ZDonneesEntree)
-	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_ChargerAppli") {
-
-		cr = Call4(
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(1),
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
-		)
-
-		return cr
-	}
-	return ctx.CrIni
-}
-
-// SSV_ChargerDonneesTLA - Lors d’actes isolés, le Professionnel de Santé (PS) crée des Feuilles de Soins Electroniques (FSE) directement sur le TLA. Le TLA est alors déconnecté et entièrement autonome.
-// unsigned short SSV_ChargerDonneesTLA(const char* NomRessourceLecteur,short NbZDonneesEntree,void** TZDonneesEntree,size_t* TTailleDonneesEntree)
-func SSV_ChargerDonneesTLA(lecteur *LecteurCartes, ZDonneesEntree []byte) apicr.SsvCR {
-	var cr apicr.SsvCR
-
-	traceEnd := ctx.Trace("Ssv", "SSV_ChargerDonneesTLA", "", ZDonneesEntree)
-	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_ChargerDonneesTLA") {
-
-		cr = Call4(
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(1),
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
-		)
-
-		return cr
-	}
-	return ctx.CrIni
-}
-
-// SSV_ChargerFacturesPdT - Dans le cas d’actes en série (séance de kinésithérapie, série de piqûres, etc.), le Professionnel de Santé peut demander le règlement d’une partie ou de la totalité des actes.
-// unsigned short SSV_ChargerFacturesPdT(const char* NomRessourceLecteur,const char* NumFact,short NbZDonneesEntree,void** TZDonneesEntree,size_t* TTailleDonneesEntree,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_ChargerFacturesPdT(lecteur *LecteurCartes, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
-	c_NumFact := C.CString(NumFact)
-	defer C.free(unsafe.Pointer(c_NumFact))
-
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var bufferCount uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_ChargerFacturesPdT", "", ZDonneesEntree)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_ChargerFacturesPdT") {
-
-		cr = Call8(
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_NumFact)),
-			uintptr(1),
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
-			uintptr(unsafe.Pointer(&bufferCount)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_ChiffrerFacture - La fonction Chiffrer Facture permet de chiffrer les données sensibles d’une FSE seule, d’une DRE seule, ou d’un couple FSE/DRE.
@@ -178,9 +109,10 @@ func SSV_ChiffrerFacture(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_ChiffrerFacture", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_ChiffrerFacture") {
+	proc, crIni := ctx.GetProc("SSV_ChiffrerFacture")
+	if crIni == 0 {
 
-		cr = Call4(
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -189,162 +121,8 @@ func SSV_ChiffrerFacture(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
-}
-
-// SSV_DechargerBeneficiaires - Les données bénéficiaires sont mémorisées automatiquement par le TLA lors d’une création d’une Feuille de Soins Electronique (FSE).
-// unsigned short SSV_DechargerBeneficiaires(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_DechargerBeneficiaires(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string) ([]byte, apicr.SsvCR) {
-	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
-	defer C.free(unsafe.Pointer(c_NomRessourcePS))
-
-	c_CodePorteurPS := newCPin(CodePorteurPS)
-	defer c_CodePorteurPS.free()
-
-	c_NumFact := C.CString(NumFact)
-	defer C.free(unsafe.Pointer(c_NumFact))
-
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var bufferCount uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_DechargerBeneficiaires", "", nil)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_DechargerBeneficiaires") {
-
-		cr = Call7(
-			uintptr(unsafe.Pointer(c_NomRessourcePS)),
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			c_CodePorteurPS.ptr(),
-			uintptr(unsafe.Pointer(c_NumFact)),
-			uintptr(unsafe.Pointer(&bufferCount)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
-
-}
-
-// SSV_DechargerFSETLANC - La fonction Décharger FSE TLANC permet, lorsque le TLA est connecté au poste de travail, de récupérer une « image » non chiffrée (B2 non chiffrée) des FSE créées directement sur le TLA lors de visite et sécurisées.
-// unsigned short SSV_DechargerFSETLANC(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_DechargerFSETLANC(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string) ([]byte, apicr.SsvCR) {
-	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
-	defer C.free(unsafe.Pointer(c_NomRessourcePS))
-
-	c_CodePorteurPS := newCPin(CodePorteurPS)
-	defer c_CodePorteurPS.free()
-
-	c_NumFact := C.CString(NumFact)
-	defer C.free(unsafe.Pointer(c_NumFact))
-
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var bufferCount uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_DechargerFSETLANC", "", nil)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_DechargerFSETLANC") {
-
-		cr = Call7(
-			uintptr(unsafe.Pointer(c_NomRessourcePS)),
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			c_CodePorteurPS.ptr(),
-			uintptr(unsafe.Pointer(c_NumFact)),
-			uintptr(unsafe.Pointer(&bufferCount)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
-}
-
-// SSV_DechargerFacturesPdT - Une FSE ou une DRE créée sur le Poste de Travail (PdT) et chargée dans le TLA, doit être sécurisée au domicile de l’assuré. La sécurisation se fait en présence de la CPS et de la carte Vitale du bénéficiaire
-// unsigned short SSV_DechargerFacturesPdT(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,short NbZDonneesEntree,void** TZDonneesEntree,size_t* TTailleDonneesEntree,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_DechargerFacturesPdT(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
-	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
-	defer C.free(unsafe.Pointer(c_NomRessourcePS))
-
-	c_CodePorteurPS := newCPin(CodePorteurPS)
-	defer c_CodePorteurPS.free()
-
-	c_NumFact := C.CString(NumFact)
-	defer C.free(unsafe.Pointer(c_NumFact))
-
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var bufferCount uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_DechargerFacturesPdT", "", ZDonneesEntree)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_DechargerFacturesPdT") {
-
-		cr = Call10(
-			uintptr(unsafe.Pointer(c_NomRessourcePS)),
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			c_CodePorteurPS.ptr(),
-			uintptr(unsafe.Pointer(c_NumFact)),
-			uintptr(1),
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
-			uintptr(unsafe.Pointer(&bufferCount)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
-}
-
-// SSV_EffacerTLA - Le progiciel du poste de travail est le seul outil qui gère le chargement et le déchargement de la mémoire du TLA. C’est à lui que revient la gestion de la suppression des données mémorisées dans le TLA.
-// unsigned short SSV_EffacerTLA(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,const char* NumFact,const char* TypeDonnee)
-func SSV_EffacerTLA(lecteur *LecteurCartes, CodePorteurPS []byte, NumFact string, TypeDonnee string) apicr.SsvCR {
-	c_NomRessourcePS := C.CString(lecteur.NomRessourcePS)
-	defer C.free(unsafe.Pointer(c_NomRessourcePS))
-
-	c_CodePorteurPS := newCPin(CodePorteurPS)
-	defer c_CodePorteurPS.free()
-
-	c_NumFact := C.CString(NumFact)
-	defer C.free(unsafe.Pointer(c_NumFact))
-
-	c_TypeDonnee := C.CString(TypeDonnee)
-	defer C.free(unsafe.Pointer(c_TypeDonnee))
-
-	var cr apicr.SsvCR
-
-	traceEnd := ctx.Trace("Ssv", "SSV_EffacerTLA", "", nil)
-	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_EffacerTLA") {
-
-		cr = Call5(
-			uintptr(unsafe.Pointer(c_NomRessourcePS)),
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			c_CodePorteurPS.ptr(),
-			uintptr(unsafe.Pointer(c_NumFact)),
-			uintptr(unsafe.Pointer(c_TypeDonnee)),
-		)
-
-		return cr
-	}
-	return ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_FormaterFactures - La fonction Formater Factures a pour objet de constituer une Feuille de Soins Electronique (FSE) et/ou une Demande de Remboursement Electronique (DRE) formatée, conformément aux normes d’échange attendue par l’Assurance Maladie Obligatoire, à partir des données fournies par le progiciel de santé.
@@ -359,9 +137,10 @@ func SSV_FormaterFactures(FactureACreer byte, ModeSecur byte, TypeFlux byte, ZDo
 
 	traceEnd := ctx.Trace("Ssv", "SSV_FormaterFactures", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_FormaterFactures") {
+	proc, crIni := ctx.GetProc("SSV_FormaterFactures")
+	if crIni == 0 {
 
-		cr = Call7(
+		cr = proc.Call7(
 			uintptr(FactureACreer),
 			uintptr(ModeSecur),
 			uintptr(TypeFlux),
@@ -373,7 +152,8 @@ func SSV_FormaterFactures(FactureACreer byte, ModeSecur byte, TypeFlux byte, ZDo
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_FormaterFichier - La fonction Formater Fichier a pour objet de restituer au progiciel de santé les enregistrements d’en-tête et de fin de fichier destinés à encadrer les lots de Factures Electroniques ayant les mêmes critères de regroupement en fichier (CRF), afin de constituer un fichier conforme à la norme d’échange retenue par l’Assurance Maladie Obligatoire pour le système SESAM-Vitale.
@@ -388,9 +168,10 @@ func SSV_FormaterFichier(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_FormaterFichier", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_FormaterFichier") {
+	proc, crIni := ctx.GetProc("SSV_FormaterFichier")
+	if crIni == 0 {
 
-		cr = Call4(
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
 			uintptr(unsafe.Pointer(&bufferContent)),
@@ -399,16 +180,20 @@ func SSV_FormaterFichier(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_FormaterLot - La fonction Formater Lot a pour objet de constituer des lots formatés conformément à la norme d’échange attendue par l’Assurance Maladie Obligatoire, à partir des Feuilles de Soins Electroniques ou de Demande de Remboursement Electroniques fournies par la fonction Signer Facture CPS ou Sécuriser Facture.
 // unsigned short SSV_FormaterLot(short NbZDonneesEntree,void** TZDonneesEntree,size_t* TTailleDonneesEntree,short* NbZDonneesSortie,void** TZDonneesSortie,size_t* TTailleDonneesSortie)
 func SSV_FormaterLot(content []byte) ([]byte, apicr.SsvCR) {
 	// constitution du tableau en entrée, qui se limite à un seul élément donc un simple pointeur
-	PtrContentData := uintptr(unsafe.Pointer(&content[0]))
+	PtrContentData := &content[0]
+	var pinner runtime.Pinner
+	pinner.Pin(PtrContentData)
+	defer pinner.Unpin()
 	// il faut un pointeur sur la longueur (tableau de 1)
-	PtrContentSize := len(content)
+	PtrContentSize := uintptr(len(content))
 
 	// binaire en sortie
 	var resultC_Content *byte
@@ -420,9 +205,10 @@ func SSV_FormaterLot(content []byte) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_FormaterLot", "", content)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_FormaterLot") {
+	proc, crIni := ctx.GetProc("SSV_FormaterLot")
+	if crIni == 0 {
 
-		cr = Call6(
+		cr = proc.Call6(
 			uintptr(1),
 			uintptr(unsafe.Pointer(&PtrContentData)), // tableau de 1 pointeur
 			uintptr(unsafe.Pointer(&PtrContentSize)), // tableau de 1 longueur
@@ -433,36 +219,8 @@ func SSV_FormaterLot(content []byte) ([]byte, apicr.SsvCR) {
 		binaireOut, crOut = extractResult(cr, resultC_Content, resultC_Size)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
-}
-
-// SSV_IdentifierTLA - A chaque nouvelle connexion d’un TLA avec le poste de travail, le progiciel de santé doit appeler la fonction Identifier TLA
-// unsigned short SSV_IdentifierTLA(const char* NomRessourceLecteur,const char* NumVersionCDC,void** ZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_IdentifierTLA(lecteur *LecteurCartes, NumVersionCDC string) ([]byte, apicr.SsvCR) {
-	c_NumVersionCDC := C.CString(NumVersionCDC)
-	defer C.free(unsafe.Pointer(c_NumVersionCDC))
-
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_IdentifierTLA", "", nil)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_IdentifierTLA") {
-
-		cr = Call4(
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_NumVersionCDC)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_InitLIB2 - La fonction Initialiser Librairie a pour objet de charger et d’initialiser dans la mémoire du système :
@@ -475,13 +233,15 @@ func SSV_InitLIB2(pcRepSesamIni string) apicr.SsvCR {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_InitLIB2", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_InitLIB2") {
+	proc, crIni := ctx.GetProc("SSV_InitLIB2")
+	if crIni == 0 {
 
-		cr = Call1(uintptr(unsafe.Pointer(c_pcRepSesamIni)))
+		cr = proc.Call1(uintptr(unsafe.Pointer(c_pcRepSesamIni)))
 
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SSV_InitTrace - La fonction Initialiser Trace a pour objet de permettre l’activation du « mode trace ». Ce mode de fonctionnement est prévu pour permettre à l’assistance technique du GIE SESAM-Vitale d’analyser les problèmes de mise en oeuvre des Services SESAM-Vitale, notamment lorsque une fonction retourne un code d’erreur de valeur hexadécimale supérieure à FF00.
@@ -497,9 +257,10 @@ func SSV_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 	traceEnd := ctx.Trace("Ssv", "SSV_InitTrace", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_InitTrace") {
+	proc, crIni := ctx.GetProc("SSV_InitTrace")
+	if crIni == 0 {
 
-		cr = Call4(
+		cr = proc.Call4(
 			uintptr(unsafe.Pointer(c_NomFichier)),
 			uintptr(unsafe.Pointer(c_ModeOuverture)),
 			uintptr(Module),
@@ -508,7 +269,8 @@ func SSV_InitTrace(NomFichier string, ModeOuverture string, Module uint16, Nivea
 
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SSV_LireCartePS - La fonction Lire Carte PS a pour objet de restituer au progiciel de santé l’ensemble des informations situées sur la Carte du Professionnel de Santé (CPS) et nécessaires à l’élaboration d’une Feuille de Soins Electronique (FSE).
@@ -532,9 +294,10 @@ func SSV_LireCartePS(lecteur *LecteurCartes, CodePorteurPS []byte) ([]byte, apic
 
 	traceEnd := ctx.Trace("Ssv", "SSV_LireCartePS", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_LireCartePS") {
+	proc, crIni := ctx.GetProc("SSV_LireCartePS")
+	if crIni == 0 {
 
-		cr = Call5(
+		cr = proc.Call5(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
 			c_CodePorteurPS.ptr(),
@@ -544,7 +307,8 @@ func SSV_LireCartePS(lecteur *LecteurCartes, CodePorteurPS []byte) ([]byte, apic
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_LireConfig - La fonction Lire Configuration collecte les informations caractérisant les composants matériels et logiciels des fournitures SESAM-Vitale, installés sur le poste de travail du Professionnel de Santé.
@@ -559,42 +323,18 @@ func SSV_LireConfig() ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_LireConfig", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_LireConfig") {
+	proc, crIni := ctx.GetProc("SSV_LireConfig")
+	if crIni == 0 {
 
-		cr = Call2(
+		cr = proc.Call2(
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	if ctx.CrIni == 0 {
-		ctx.CrIni = 1 // erreur au chargement des DLL, Cf LastError()
-	}
-
-	return nil, ctx.CrIni
-}
-
-// SSV_LireDateLecteur - La fonction Lire Date Lecteur a pour objet de restituer la date courante gérée par le lecteur de cartes à puce : elle permet de vérifier que cette date est bien à jour. En effet, si sa date courante n’est pas à jour, le lecteur risque de refuser la Carte du Professionnel de Santé (CPS) car il se réfère à cette date pour déterminer si la CPS est valide ou non. Dans ce cas, la fonction Mettre à jour Date Lecteur, documentée au paragraphe suivant, permet de rectifier cette date.
-// unsigned short SSV_LireDateLecteur(const char* NomRessourceLecteur,char* DateHeure)
-func SSV_LireDateLecteur(lecteur *LecteurCartes, DateHeure string) apicr.SsvCR {
-	c_DateHeure := C.CString(DateHeure)
-	defer C.free(unsafe.Pointer(c_DateHeure))
-
-	var cr apicr.SsvCR
-
-	traceEnd := ctx.Trace("Ssv", "SSV_LireDateLecteur", "", nil)
-	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_LireDateLecteur") {
-
-		cr = Call2(
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_DateHeure)),
-		)
-
-		return cr
-	}
-	return ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_LireDroitsVitale - La fonction Lire Droits Vitale restitue au progiciel de santé l’ensemble des informations inscrites dans une carte Vitale et nécessaires à l’élaboration d’une Facture (FSE ou/et DRE), ainsi que les périodes de droits à l’assurance maladie. Cette fonction restitue également le N° de série de la carte Vitale.
@@ -623,9 +363,10 @@ func SSV_LireDroitsVitale(lecteur *LecteurCartes, CodePorteurPS []byte, DateCons
 
 	traceEnd := ctx.Trace("Ssv", "SSV_LireDroitsVitale", "", nil)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_LireDroitsVitale") {
+	proc, crIni := ctx.GetProc("SSV_LireDroitsVitale")
+	if crIni == 0 {
 
-		cr = Call6(
+		cr = proc.Call6(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			uintptr(unsafe.Pointer(c_NomRessourceVitale)),
 			c_CodePorteurPS.ptr(),
@@ -636,72 +377,8 @@ func SSV_LireDroitsVitale(lecteur *LecteurCartes, CodePorteurPS []byte, DateCons
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
-}
-
-// SSV_MajDateLecteur - La fonction Mettre à jour Date Lecteur a pour objet de mettre à jour la date courante gérée par le lecteur de cartes à puce sans imposer sa saisie sur son clavier11 : elle permet au progiciel de santé de rectifier cette date lorsqu’elle n’est pas à jour. En effet, dans ce cas, le lecteur risque de refuser la Carte du Professionnel de Santé (CPS) car il se réfère à sa date courante pour déterminer si la CPS est valide ou non.
-// unsigned short SSV_MajDateLecteur(const char* NomRessourceLecteur,const char* DateHeure)
-func SSV_MajDateLecteur(lecteur *LecteurCartes, DateHeure string) apicr.SsvCR {
-	c_DateHeure := C.CString(DateHeure)
-	defer C.free(unsafe.Pointer(c_DateHeure))
-
-	var cr apicr.SsvCR
-
-	traceEnd := ctx.Trace("Ssv", "SSV_MajDateLecteur", "", nil)
-	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_MajDateLecteur") {
-
-		cr = Call2(
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			uintptr(unsafe.Pointer(c_DateHeure)),
-		)
-
-		return cr
-	}
-	return ctx.CrIni
-}
-
-// SSV_SecuriserFacture - La fonction Sécuriser Facture permet de sécuriser par une carte CPS une Feuille de Soins Electronique (FSE) ou une Demande de Remboursement Electronique (DRE) préalablement et partiellement sécurisée dans un TLA en visite, en présence d’une carte Vitale.
-// unsigned short SSV_SecuriserFacture(const char* NomRessourcePS,const char* NomRessourceLecteur,const char* CodePorteurPS,char NologSituation,const char* NumFact,void* ZDonneesEntree,size_t TailleDonneesEntree,void** ZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_SecuriserFacture(lecteur *LecteurCartes, CodePorteurPS []byte, NologSituation byte, NumFact string, ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
-	var c_NomRessourcePS *C.char
-	if lecteur != nil {
-		c_NomRessourcePS = C.CString(lecteur.NomRessourcePS)
-		defer C.free(unsafe.Pointer(c_NomRessourcePS))
-	}
-
-	c_CodePorteurPS := newCPin(CodePorteurPS)
-	defer c_CodePorteurPS.free()
-
-	c_NumFact := C.CString(NumFact)
-	defer C.free(unsafe.Pointer(c_NumFact))
-
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_SecuriserFacture", "", ZDonneesEntree)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_SecuriserFacture") {
-
-		cr = Call9(
-			uintptr(unsafe.Pointer(c_NomRessourcePS)),
-			/*lecteur.NomRessourceLecteur*/ uintptr(0),
-			c_CodePorteurPS.ptr(),
-			uintptr(NologSituation),
-			uintptr(unsafe.Pointer(c_NumFact)),
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_SignerFactureCPS - Une fois chiffrée, la Facture doit être signée via la carte CPS : la signature d’une Facture sollicite alors la fonction Signer Facture CPS des Services SESAMVitale décrite ci-dessous.
@@ -725,9 +402,10 @@ func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS []byte, NologSit
 
 	traceEnd := ctx.Trace("Ssv", "SSV_SignerFactureCPS", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_SignerFactureCPS") {
+	proc, crIni := ctx.GetProc("SSV_SignerFactureCPS")
+	if crIni == 0 {
 
-		cr = Call8(
+		cr = proc.Call8(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
 			c_CodePorteurPS.ptr(),
@@ -740,7 +418,8 @@ func SSV_SignerFactureCPS(lecteur *LecteurCartes, CodePorteurPS []byte, NologSit
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_SignerFactureVitale - Une fois chiffrée, la Facture doit être signée
@@ -761,9 +440,10 @@ func SSV_SignerFactureVitale(lecteur *LecteurCartes, ZDonneesEntree []byte) ([]b
 
 	traceEnd := ctx.Trace("Ssv", "SSV_SignerFactureVitale", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_SignerFactureVitale") {
+	proc, crIni := ctx.GetProc("SSV_SignerFactureVitale")
+	if crIni == 0 {
 
-		cr = Call5(
+		cr = proc.Call5(
 			uintptr(unsafe.Pointer(c_NomRessourceVitale)),
 			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
 			uintptr(len(ZDonneesEntree)),
@@ -773,7 +453,8 @@ func SSV_SignerFactureVitale(lecteur *LecteurCartes, ZDonneesEntree []byte) ([]b
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_SignerLotCPS - Une fois formaté, le lot de Factures doit être signé via la carte CPS : la signature d’un lot de Factures sollicite alors la fonction Signer Lot CPS des Services SESAM-Vitale décrite ci-dessous.
@@ -798,9 +479,10 @@ func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS []byte, NologSituati
 
 	traceEnd := ctx.Trace("Ssv", "SSV_SignerLotCPS", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_SignerLotCPS") {
+	proc, crIni := ctx.GetProc("SSV_SignerLotCPS")
+	if crIni == 0 {
 
-		cr = Call10(
+		cr = proc.Call10(
 			uintptr(unsafe.Pointer(c_NomRessourcePS)),
 			/*lecteur.NomRessourceLecteur*/ uintptr(0),
 			c_CodePorteurPS.ptr(),
@@ -815,7 +497,8 @@ func SSV_SignerLotCPS(lecteur *LecteurCartes, CodePorteurPS []byte, NologSituati
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_TermLIB - La fonction Terminer a pour objet de décharger de la mémoire du système les éléments chargés par la fonction Initialiser Librairie, qui ne sont plus utiles.
@@ -825,13 +508,15 @@ func SSV_TermLIB() apicr.SsvCR {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_TermLIB", "", nil)
 	defer func() { traceEnd(apicr.CrText(cr), nil) }()
-	if ctx.GetProc("SSV_TermLIB") {
+	proc, crIni := ctx.GetProc("SSV_TermLIB")
+	if crIni == 0 {
 
-		cr = Call0()
+		cr = proc.Call0()
 
 		return cr
 	}
-	return ctx.CrIni
+	cr = crIni
+	return cr
 }
 
 // SSV_TraduireARL - La fonction Traduire ARL a pour objet d’interpréter tous les Accusés de Réception Logiques (ARL) contenus dans un fichier « retour » conforme à la norme NOEMIE.
@@ -846,49 +531,34 @@ func SSV_TraduireARL(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
 
 	traceEnd := ctx.Trace("Ssv", "SSV_TraduireARL", "", ZDonneesEntree)
 	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_TraduireARL") {
-		cr = Call5(
+	proc, crIni := ctx.GetProc("SSV_TraduireARL")
+	if crIni == 0 {
+		// tableaux de 1 élément en entrée : un pointeur et une longueur
+		ptrEntree := &ZDonneesEntree[0]
+		tailleEntree := uintptr(len(ZDonneesEntree))
+		var pinner runtime.Pinner
+		pinner.Pin(ptrEntree)
+		defer pinner.Unpin()
+
+		cr = proc.Call5(
 			uintptr(1),
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
+			uintptr(unsafe.Pointer(&ptrEntree)),
+			uintptr(unsafe.Pointer(&tailleEntree)),
 			uintptr(unsafe.Pointer(&bufferContent)),
 			uintptr(unsafe.Pointer(&bufferSize)),
 		)
 		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
 		return binaireOut, crOut
 	}
-	return nil, ctx.CrIni
-}
-
-// SSV_TraduireFSE - La fonction Traduire FSE s’applique à une FSE créée sur le TLA, et déchargée sur le poste de travail par la fonction Décharger FSE créées sur TLA
-// unsigned short SSV_TraduireFSE(void* ZDonneesEntree,size_t TailleDonneesEntree,void** ZDonneesSortie,size_t* TTailleDonneesSortie)
-func SSV_TraduireFSE(ZDonneesEntree []byte) ([]byte, apicr.SsvCR) {
-	// binaire en sortie
-	var bufferContent *byte
-	var bufferSize uintptr
-	var cr apicr.SsvCR
-	var crOut apicr.SsvCR
-	var binaireOut []byte
-
-	traceEnd := ctx.Trace("Ssv", "SSV_TraduireFSE", "", ZDonneesEntree)
-	defer func() { traceEnd(apicr.CrText(crOut), binaireOut) }()
-	if ctx.GetProc("SSV_TraduireFSE") {
-		cr = Call4(
-			uintptr(unsafe.Pointer(&ZDonneesEntree[0])),
-			uintptr(len(ZDonneesEntree)),
-			uintptr(unsafe.Pointer(&bufferContent)),
-			uintptr(unsafe.Pointer(&bufferSize)),
-		)
-		binaireOut, crOut = extractResult(cr, bufferContent, bufferSize)
-		return binaireOut, crOut
-	}
-	return nil, ctx.CrIni
+	crOut = crIni
+	return nil, crOut
 }
 
 // SSV_LibererZoneMem - La fonction Libérer Zone Mémoire a un rôle purement technique : elle permet de libérer une zone de mémoire du poste de travail précédemment allouée après exploitation des données qu’elle contient.
 // void SSV_LibererZoneMem(void* ZDonneesEntree)
 func SSV_LibererZoneMem(ptr *byte) {
-	if ctx.GetProc("SSV_LibererZoneMem") {
-		Call1((uintptr(unsafe.Pointer(ptr))))
+	proc, crIni := ctx.GetProc("SSV_LibererZoneMem")
+	if crIni == 0 {
+		proc.Call1((uintptr(unsafe.Pointer(ptr))))
 	}
 }
